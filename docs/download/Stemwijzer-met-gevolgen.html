@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stemwijzer met gevolgen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a serious civic tool, calm and dense, like a planbureau report you can talk back to
    IDEA a CPB-style report: every claim carries its table and page, every score its formula
@@ -93,20 +93,82 @@ input[type=range]{width:100%;accent-color:var(--you);height:32px}
 select{font:inherit;font-size:16px;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 .note{font-size:13px;color:var(--mut)}
 .fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:13px Manrope,sans-serif;fill:var(--ink)}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:13px "IBM Plex Sans",Arial,sans-serif;fill:var(--ink)}
 .cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
 .empty{padding:28px;border:1px dashed var(--line);border-radius:10px;color:var(--mut)}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.sl{grid-template-columns:7em minmax(0,1fr) 2.2em}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
 </style>
+<style id="theme">
+/* THEME consultancy: navy masthead, serif display, square edges, one blue accent, exhibit-style section rules */
+:root{--navy:#051c2c;--acc:light-dark(#2251ff,#7f9cff);--bg:light-dark(#ffffff,#0b1622);--ink:light-dark(#051c2c,#e9eef4);--mut:light-dark(#5b6675,#9fabba);--line:light-dark(#d9dee5,#253242);--soft:light-dark(#f2f4f7,#122131);--y:light-dark(#00a9f4,#29b8f7);--yk:#051c2c;--you:var(--acc);--bad:light-dark(#c0392b,#ff8a7a);--ok:light-dark(#00875a,#6fd3a8)}
+body{font:16px/1.6 "IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;background:var(--bg)}
+h1,h2,.kpi .big,.rek .tot{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.005em}
+h1{font-size:clamp(32px,4.2vw,48px);line-height:1.08;max-width:30ch}
+h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15}
+h3{font-weight:600;letter-spacing:.005em}
+.mast{background:var(--navy);color:#fff}
+.mast .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7fd3fa;font-weight:600;margin:0 0 14px;padding-top:6px}
+.mast header{padding:34px max(4vw,16px) 0}
+.mast h1{color:#fff}
+.mast .lede{color:#c3ced9;font-size:17px;max-width:68ch}
+.mast .status{color:#aeb9c6;border-color:rgba(255,255,255,.16);border-bottom:0;margin-top:20px;padding:12px 0 14px;font-size:13px}
+.mast .status b{color:#fff}
+.mast .status{gap:6px 26px}
+nav{background:var(--navy);border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
+nav a{color:#aeb9c6;font-size:14px;letter-spacing:.02em;padding:14px 14px 12px;border-bottom-width:3px}
+nav a:hover{color:#fff}
+nav a.on{color:#fff;border-color:var(--y)}
+main.wrap{padding-top:34px;padding-bottom:72px}
+#res>h3,#fin>h3,#feas>h3,#meth h3,#sim h3{font-family:"Source Serif 4",Georgia,serif;font-size:21px;font-weight:600;border-top:2px solid var(--ink);padding-top:12px;margin:34px 0 12px}
+#res>h3::before{counter-increment:ex;content:"Figuur " counter(ex) "  ·  ";font-family:"IBM Plex Sans",Arial,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:600;vertical-align:3px}
+#res{counter-reset:ex}
+.card{border-radius:2px;border-color:var(--line);box-shadow:0 1px 2px rgba(5,28,44,.04)}
+.card h3{font-family:inherit}
+.dom{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--acc)}
+#qcard h2{font-size:clamp(24px,2.4vw,30px)}
+.prog,.prog i{border-radius:0}.prog i{background:var(--acc)}
+.opt,.lev,.num,.pty,select,.why,.impl,.tension,.empty,.kpi,.bar,.bar i,button.b{border-radius:2px}
+.opt{padding:13px 16px}
+.opt .k{border-radius:2px;font-size:12px}
+.opt:hover{border-color:var(--ink)}
+.chip{border-radius:2px;font-size:13px;padding:7px 12px;min-height:36px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+button.b{background:var(--navy);border-color:var(--navy);color:#fff;letter-spacing:.02em;font-weight:600}
+button.b.g{background:transparent;color:var(--ink);border-color:var(--ink)}
+button.b:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.impl{border:0;border-left:4px solid var(--acc);background:var(--soft);padding:14px 18px}
+.impl .kern{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.4}
+.rek{border:0;border-top:4px solid var(--navy);box-shadow:0 2px 10px rgba(5,28,44,.08)}
+.rek h3{text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:var(--acc)}
+.rek .tot{font-size:26px}
+.rek .warn{border-left-color:var(--bad);background:color-mix(in srgb,var(--bad) 6%,transparent)}
+.kpi{background:var(--navy);color:#fff;padding:22px 24px}
+.kpi .note{color:#7fd3fa!important;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.kpi .big{font-size:clamp(28px,3.4vw,40px);margin:6px 0 8px}
+.narr{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.5}
+.tag{border-radius:2px;letter-spacing:.03em}
+.tag.cpb{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pty.cpb::after{background:var(--navy);color:#fff;border-radius:1px}
+th{text-transform:uppercase;letter-spacing:.08em;font-size:11px;color:var(--mut);border-bottom:2px solid var(--ink)}
+td{border-bottom-color:var(--line)}
+tbody tr:hover td{background:color-mix(in srgb,var(--soft) 70%,transparent)}
+.bar{background:var(--soft);height:12px}
+.bar i{background:var(--navy)}.bar.f i{background:var(--acc)}.bar.p i{background:var(--y)}
+.tension{border:0;border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 5%,var(--bg));padding:16px 20px}
+.tension h3{font-family:"Source Serif 4",Georgia,serif;font-size:19px}
+.quote{border-left-color:var(--acc)}
+details summary{font-weight:600}
+@media (prefers-color-scheme:dark){.mast,nav{background:#03121d}}
+</style>
 </head>
 <body>
-<header class="wrap">
+<div class="mast"><header class="wrap">
+<p class="kick">Stemwijzer met gevolgen · Tweede Kamer</p>
 <h1>Je kiest dit. Wat betekent dat?</h1>
 <p class="lede">Kies per vraag wat je vindt. Daarna zie je in één zin wat die keuze betekent en wat ze kost. Rechts houdt een rekening bij wat al je keuzes samen kosten. Uitleg, bronnen en partijstandpunten kun je openklikken.</p>
-<p class="note" style="margin:6px 0">Liever de eerdere, uitgebreidere versie? <a href="klassiek.html">Open de klassieke stemwijzer</a>.</p>
 <div class="status" id="status">Gegevens laden…</div>
-</header>
+</header></div>
 <nav><div class="wrap" id="tabs">
 <a href="#vragen" data-t="vragen">Vragen</a><a href="#resultaat" data-t="resultaat">Resultaat</a><a href="#financien" data-t="financien">Financiële vergelijking</a><a href="#simulator" data-t="simulator">Simulator</a><a href="#haalbaarheid" data-t="haalbaarheid">Haalbaarheid</a><a href="#methode" data-t="methode">Methode en bronnen</a>
 </div></nav>
