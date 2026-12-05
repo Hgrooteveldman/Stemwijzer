@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stemwijzer met doorrekeningen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a serious civic tool, calm and dense, like a planbureau report you can talk back to
+   IDEA a CPB-style report: every claim carries its table and page, every score its formula
+   PICTURE the live four-dimension result board; in the questionnaire, the dilemma card itself
+   COLOUR white ground, ink #101418, slate for structure, one warm yellow slab behind the key figure, blue for the user, red-brown for conflict
+   TYPE Manrope 800 display + Manrope text
+   LAYOUT title and data status across the top, tab row, then one wide working column; phone stacks everything */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef0f3);--mut:light-dark(#566170,#a3adba);--line:light-dark(#dfe3e8,#2a313b);--soft:light-dark(#f4f6f8,#171c23);--y:#ffd84a;--yk:#101418;--you:light-dark(#1f5fbf,#7fb0ff);--bad:light-dark(#a3381f,#ff9a7f);--ok:light-dark(#2d6a3e,#8fd3a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--you)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:28px 0 8px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h3{font-size:17px;margin:18px 0 6px;font-weight:700}
+.lede{max-width:72ch;color:var(--mut);margin:0 0 12px}
+.status{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+.status b{color:var(--ink)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:13px 12px;text-decoration:none;color:var(--mut);font-weight:600;border-bottom:3px solid transparent;font-size:15px}
+nav a.on{color:var(--ink);border-color:var(--ink)}
+main{padding:24px 0 60px}
+section[data-v]{display:none}section[data-v].on{display:block}
+.card{border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,28px);background:var(--bg)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.dom{font-size:14px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.prog{height:6px;background:var(--soft);border-radius:3px;margin:0 0 16px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ink)}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--mut)}.opt.on{border-color:var(--you);box-shadow:inset 0 0 0 1px var(--you);background:color-mix(in srgb,var(--you) 8%,var(--bg))}
+.opt .k{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700}
+.opt.on .k{background:var(--you);color:var(--bg);border-color:var(--you)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.imp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button.b{font:inherit;font-weight:700;padding:12px 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;min-height:44px}
+button.b.g{background:var(--bg);color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--you);outline-offset:2px}
+details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:700;min-height:32px}
+.why{font-size:14px;background:var(--soft);border-radius:8px;padding:10px 12px;margin:8px 0;color:var(--mut)}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;font-size:15px}@media(max-width:600px){.pc{grid-template-columns:minmax(0,1fr)}}
+.grp{margin:10px 0}.grp .lab{font-size:14px;font-weight:700;margin-bottom:4px}
+.pty{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;margin:0 4px 4px 0;font-size:14px;background:var(--bg);color:var(--ink);cursor:pointer;font-family:inherit}
+.pty.cpb::after{content:"CPB";font-size:10px;font-weight:800;background:var(--y);color:var(--yk);border-radius:3px;padding:0 3px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 6px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.tag.cpb{background:var(--y);color:var(--yk);border-color:var(--y)}.tag.eigen{border-style:dashed}.tag.niet{color:var(--bad);border-color:var(--bad)}
+.quote{font-size:14px;border-left:3px solid var(--line);padding:4px 10px;margin:6px 0;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:700;color:var(--mut);font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.bar{position:relative;height:14px;background:var(--soft);border-radius:3px;min-width:80px}.bar i{position:absolute;top:0;bottom:0;left:0;background:var(--ink);border-radius:3px}.bar s{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(90deg,var(--mut) 0 2px,transparent 2px 5px);opacity:.45;text-decoration:none}
+.bar.f i{background:var(--you)}.bar.p i{background:var(--mut)}
+.kpi{background:var(--y);color:var(--yk);border-radius:10px;padding:18px 20px}
+.kpi .big{font-size:clamp(26px,3.4vw,38px);font-weight:800;line-height:1.05}
+.narr{font-size:17px;max-width:75ch}
+.dots{letter-spacing:2px;white-space:nowrap}
+.tension{border:1px solid var(--bad);border-radius:10px;padding:14px 16px;margin:12px 0}
+.tension h3{margin-top:0;color:var(--bad)}
+.heat td.c{text-align:center;font-weight:700;width:44px}
+.sl{display:grid;grid-template-columns:9em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+input[type=range]{width:100%;accent-color:var(--you);height:32px}
+select{font:inherit;font-size:16px;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.note{font-size:13px;color:var(--mut)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:13px Manrope,sans-serif;fill:var(--ink)}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:10px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.sl{grid-template-columns:7em minmax(0,1fr) 2.2em}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
+</style>
+</head>
+<body>
+<header class="wrap">
+<h1>Wat ben je bereid te betalen voor je politieke keuzes?</h1>
+<p class="lede">Deze stemwijzer meet niet alleen wat je wilt, maar ook hoe je het wilt betalen en wat je ervoor opgeeft. Partijstandpunten komen uit de verkiezingsprogramma's met paginanummer. Financiële effecten komen uit de CPB-doorrekening, tenzij anders vermeld.</p>
+<p class="note" style="margin:6px 0">Dit is de eerdere versie. <a href="./">Terug naar de stemwijzer met gevolgen</a>.</p>
+<div class="status" id="status">Gegevens laden…</div>
+</header>
+<nav><div class="wrap" id="tabs">
+<a href="#vragen" data-t="vragen">Vragen</a><a href="#resultaat" data-t="resultaat">Resultaat</a><a href="#financien" data-t="financien">Financiële vergelijking</a><a href="#simulator" data-t="simulator">Simulator</a><a href="#haalbaarheid" data-t="haalbaarheid">Haalbaarheid</a><a href="#methode" data-t="methode">Methode en bronnen</a>
+</div></nav>
+<main class="wrap">
+<section data-v="vragen"><div class="grid2"><div class="card" id="qcard"></div><aside id="qside"></aside></div></section>
+<section data-v="resultaat" id="res"></section>
+<section data-v="financien" id="fin"></section>
+<section data-v="simulator" id="sim"></section>
+<section data-v="haalbaarheid" id="feas"></section>
+<section data-v="methode" id="meth"></section>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='abcde';
+const META=[['neutraal','Neutraal, geen uitgesproken voorkeur'],['uitvoering','Hangt af van de precieze uitvoering'],['onbelangrijk','Onvoldoende belangrijk voor mij'],['weetniet','Ik weet hier te weinig van']];
+const IMP=[[0.5,'Minder belangrijk'],[1,'Belangrijk'],[2,'Zeer belangrijk']];
+const SIMD=[['zorg','Zorg'],['onderwijs','Onderwijs'],['defensie','Defensie'],['klimaat','Klimaat'],['infra','Infrastructuur'],['socza','Sociale zekerheid'],['wonen','Woningbouw'],['innovatie','Onderzoek en innovatie']];
+const FINQ=[['belasting','Hogere belastingen'],['bezuinigen','Bezuinigen op andere terreinen'],['schuld','Meer staatsschuld']];
+let D,S;
+const load=()=>{try{return JSON.parse(localStorage.getItem('sw1'))||null}catch(e){return null}};
+const save=()=>{try{localStorage.setItem('sw1',JSON.stringify(S))}catch(e){}};
+const fresh=()=>({note:{},a:{},imp:{},step:0,fin:{belasting:34,bezuinigen:33,schuld:33},cutOk:{},rank:[],ten:{},sim:null,dw:{},w:{A:60,B:25,C:15},cmp:[]});
+const fmt=(x,d=1)=>x==null?'–':(x>0?'+':'')+x.toFixed(d).replace('.',',');
+const f1=(x,d=1)=>x==null?'–':x.toFixed(d).replace('.',',');
+const P=id=>D.parties.find(p=>p.id===id);
+const nOpt=i=>i.opts.length;
+const posx=(i,k)=>L.indexOf(k)/(nOpt(i)-1);
+
+/* ---------- vragen: kern + adaptieve rondes ---------- */
+const spends=()=>D.issues.filter(i=>i.spend&&S.a[i.id]&&i.spend.includes(L.indexOf(S.a[i.id])));
+const noTax=()=>['vermogen','bedrijf'].every(k=>['c','d'].includes(S.a[k]))&&S.a.arbeid!=='d';
+function steps(){
+  const st=D.issues.map(i=>({t:'q',i}));
+  if(spends().length) st.push({t:'fin'},{t:'rank'});
+  if(noTax()||(S.fin.bezuinigen>=40)) st.push({t:'cuts'});
+  st.push({t:'gen'});
+  tensions().forEach(t=>st.push({t:'ten',x:t}));
+  st.push({t:'done'});
+  return st;
+}
+function partiesFor(i){
+  const g=i.opts.map(()=>[]),miss=[];
+  D.parties.forEach(p=>{const v=D.positions[p.id][i.id];v?g[L.indexOf(v.opt)].push([p,v]):miss.push(p)});
+  return {g,miss};
+}
+function renderQ(){
+  const st=steps();S.step=Math.max(0,Math.min(S.step,st.length-1));const s=st[S.step];
+  const pct=Math.round(100*S.step/(st.length-1));
+  let h=`<div class="prog" aria-hidden="true"><i style="width:${pct}%"></i></div>`,side='';
+  if(s.t==='q'){
+    const i=s.i,a=S.a[i.id];
+    h+=`<div class="dom">${esc(i.dom)} · vraag ${S.step+1} van ${D.issues.length}</div><h2>${esc(i.q)}</h2><p>${esc(i.intro)}</p>
+    <div class="opts" role="radiogroup">${i.opts.map((o,k)=>`<button class="opt ${a===L[k]?'on':''}" data-o="${L[k]}" role="radio" aria-checked="${a===L[k]}"><span class="k">${k+1}</span><span>${esc(o)}</span></button>`).join('')}</div>
+    <div class="meta">${META.map(([k,t])=>`<button class="chip ${a===k?'on':''}" data-o="${k}">${t}</button>`).join('')}</div>
+    <div class="imp">Hoe zwaar weegt dit voor jou? ${IMP.map(([v,t])=>`<button class="chip ${(S.imp[i.id]??1)===v?'on':''}" data-imp="${v}">${t}</button>`).join('')}</div>
+    <details><summary>Achtergrond: argumenten en kosten</summary><div class="pc"><div><b>Voor</b><br>${esc(i.pro)}</div><div><b>Tegen</b><br>${esc(i.con)}</div></div>${i.geld?`<p class="why"><b>Financieel:</b> ${esc(i.geld)}</p>`:''}</details>
+    <details ${S.note[i.id]?'open':''}><summary>Mijn eigen nuance</summary><p class="note">Past je standpunt niet goed in de opties? Schrijf het hier op. Het telt niet mee in de vergelijking met partijen, maar je ziet het terug bij je uitslag.</p><textarea data-note="${esc(i.id)}" rows="3" style="width:100%;font:inherit;padding:8px;box-sizing:border-box" aria-label="Mijn eigen nuance">${esc(S.note[i.id]||'')}</textarea></details>`;
+    const {g,miss}=partiesFor(i);
+    side=`<div class="card"><h3 style="margin-top:0">Hoe partijen hierover denken</h3>${a&&L.includes(a)||a?`${i.opts.map((o,k)=>g[k].length?`<div class="grp"><div class="lab">${k+1}. ${esc(o)}</div>${g[k].map(([p,v])=>`<button class="pty ${v.src==='cpb'?'cpb':''}" data-src="${esc(p.id)}">${esc(p.id)}</button>`).join('')}</div>`:'').join('')}${miss.filter(p=>D.absent?.[p.id]?.[i.id]).map(p=>`<p class="note"><b>${esc(p.id)}</b>: geen uitspraak in het volledige programma. ${esc(D.absent[p.id][i.id])}</p>`).join('')}<p class="note">Geen standpunt gevonden: ${miss.filter(p=>!D.absent?.[p.id]?.[i.id]).map(p=>esc(p.id)).join(', ')||'geen'}. Klik op een partij voor citaat en pagina. CPB betekent dat de codering uit de CPB-doorrekening komt.</p><div id="srcbox"></div>`:'<p class="note">Kies eerst zelf. Daarna zie je waar de partijen staan, zodat hun posities je keuze niet sturen.</p>'}</div>`;
+  } else if(s.t==='fin'){
+    const sp=spends();
+    h+=`<div class="dom">Verdieping · financiering</div><h2>Je kiest voor extra uitgaven. Hoe wil je die betalen?</h2>
+    <p>Je koos voor meer geld voor: <b>${sp.map(i=>esc(i.dom)+' ('+esc(i.q.replace('?',''))+')').join('; ')}</b>.</p>
+    <p class="why">Waarom deze vraag: een standpunt over een doel zegt niets over de financiering. Twee mensen die allebei meer zorggeld willen, kunnen fundamenteel verschillen over wie betaalt.</p>
+    <p>Verdeel 100 punten over de drie bronnen.</p>${FINQ.map(([k,t])=>`<div class="sl"><label for="f_${k}">${t}</label><input type="range" id="f_${k}" min="0" max="100" value="${S.fin[k]}" data-f="${k}"><b id="fv_${k}">${S.fin[k]}</b></div>`).join('')}<p class="note">De drie waarden worden zo geschaald dat ze samen 100 zijn.</p>`;
+  } else if(s.t==='rank'){
+    const sp=spends();if(!S.rank.length||S.rank.some(x=>!sp.find(i=>i.id===x)))S.rank=sp.map(i=>i.id);
+    h+=`<div class="dom">Verdieping · afweging</div><h2>Als niet alles kan: wat gaat voor?</h2><p class="why">Waarom deze vraag: extra uitgaven aan het ene doel verdringen vaak het andere. Zet bovenaan wat je het laatst zou opgeven.</p>
+    <ol id="rank">${S.rank.map((id,n)=>{const i=D.issues.find(x=>x.id===id);return `<li style="margin:8px 0"><b>${esc(i.dom)}</b>: ${esc(i.opts[L.indexOf(S.a[id])])} <button class="chip" data-up="${n}" ${n?'':'disabled'} aria-label="Omhoog">▲</button> <button class="chip" data-dn="${n}" ${n<S.rank.length-1?'':'disabled'} aria-label="Omlaag">▼</button></li>`}).join('')}</ol>`;
+  } else if(s.t==='cuts'){
+    const C=[['socz','Sociale zekerheid en toeslagen'],['zorg','Zorg (pakket, eigen bijdragen)'],['os','Ontwikkelingssamenwerking'],['bestuur','Ambtenarij en subsidies'],['bedrijf','Subsidies en fiscale regelingen voor bedrijven'],['onderwijs','Onderwijs'],['defensie','Defensie'],['klimaat','Klimaatsubsidies']];
+    h+=`<div class="dom">Verdieping · alternatieven</div><h2>Waar mag het geld vandaan komen?</h2><p class="why">Waarom deze vraag: je wilt de belastingen niet verhogen of kiest voor bezuinigen. Dan is de vraag waar. Volgens het CPB bezuinigen partijen vooral op zorg, sociale zekerheid en internationale samenwerking.</p>
+    <div class="meta">${C.map(([k,t])=>`<button class="chip ${S.cutOk[k]?'on':''}" data-cut="${k}">${t}</button>`).join('')}</div><p class="note">Kies alles wat voor jou acceptabel is.</p>`;
+  } else if(s.t==='gen'){
+    const g=S.a._gen;
+    h+=`<div class="dom">Financiële verdieping · generaties</div><h2>Hoeveel schuld mag je doorgeven aan volgende generaties?</h2><p>Bij ongewijzigd beleid loopt de staatsschuld volgens het CPB op naar 126% bbp in 2060, door vergrijzing en zorg. Partijplannen lopen uiteen van 107% (VVD) tot 154% (NSC).</p><p class="why">Waarom deze vraag: dit is de houdbaarheid van de overheidsfinanciën. Wie nu minder betaalt, laat de rekening vaak bij jongere en toekomstige belastingbetalers.</p>
+    <div class="opts">${['Schuld moet in 2060 duidelijk lager uitkomen dan het basispad','Ongeveer het basispad is acceptabel','Hogere schuld is acceptabel als het nu investeringen oplevert'].map((t,k)=>`<button class="opt ${g===L[k]?'on':''}" data-gen="${L[k]}"><span class="k">${k+1}</span><span>${t}</span></button>`).join('')}</div>`;
+  } else if(s.t==='ten'){
+    const t=s.x;
+    h+=`<div class="dom">Slotronde · spanning in je voorkeuren</div><h2>${esc(t.h)}</h2><p>${esc(t.t)}</p><p class="why"><b>Kanttekening:</b> ${esc(t.nu)}</p><p>Welk doel weegt voor jou het zwaarst?</p><div class="opts">${t.goals.map(([id,lab])=>`<button class="opt ${S.ten[t.id]===id?'on':''}" data-ten="${t.id}" data-g="${id}"><span class="k">→</span><span>${esc(lab)}</span></button>`).join('')}</div><p class="note">Je keuze verdubbelt het gewicht van dat onderwerp in de beleidsscore.</p>`;
+  } else {
+    h+=`<h2>Klaar met de vragen</h2><p>Je hebt ${Object.keys(S.a).filter(k=>k[0]!=='_').length} van de ${D.issues.length} kernvragen beantwoord. Bekijk je resultaat, de financiële vergelijking of probeer de simulator.</p><div class="btns"><button class="b" data-go="resultaat">Naar je resultaat</button><button class="b g" data-export>Exporteer antwoorden</button><button class="b g" id="reset">Opnieuw beginnen</button></div>`;
+  }
+  if(s.t!=='done')h+=`<div class="btns"><button class="b g" id="prev" ${S.step?'':'disabled'}>Vorige</button><button class="b" id="next">${s.t==='q'&&!S.a[s.i.id]?'Overslaan':'Volgende'}</button><button class="b g" data-go="resultaat">Tussenresultaat</button><button class="b g" data-export>Exporteer antwoorden</button></div>`;
+  $('#qcard').innerHTML=h;$('#qside').innerHTML=side||`<div class="card"><h3 style="margin-top:0">Waarom deze opbouw?</h3><p class="note">Ronde 1: 31 kernvragen. Ronde 2: verdieping op financiering en afwegingen, alleen als je antwoorden daar aanleiding toe geven. Ronde 3: generaties. Ronde 4: spanningen tussen je eigen voorkeuren.</p></div>`;
+}
+function srcBox(pid,iid){
+  const v=D.positions[pid][iid],p=P(pid),i=D.issues.find(x=>x.id===iid);
+  const url=v.url||(v.src==='cpb'?(p.cpb?.url||D.meta.cpb.url):p.programma.url);
+  return `<div class="quote"><b>${esc(p.naam)}</b>: ${esc(i.opts[L.indexOf(v.opt)])}<br>“${esc(v.quote)}”<br><span class="tag ${v.src==='cpb'?'cpb':''}">${v.bron?esc(v.bron):v.src==='cpb'?'CPB-doorrekening':'Verkiezingsprogramma'}</span> p. ${esc(v.page)} · <a href="${esc(url)}">bron</a> · ${({C:'concreet',R:'richting',V:'vaag'})[v.conc]||''}</div>`;
+}
+$('#qcard').addEventListener('input',e=>{const k=e.target.dataset.note;if(k==null)return;S.note[k]=e.target.value;save()});
+$('#qcard').addEventListener('click',e=>{
+  const st=steps(),s=st[S.step],b=e.target.closest('button');if(!b)return;
+  if(b.dataset.o&&s.t==='q'){S.a[s.i.id]=b.dataset.o}
+  else if(b.dataset.imp&&s.t==='q'){S.imp[s.i.id]=+b.dataset.imp}
+  else if(b.id==='next'){S.step++}
+  else if(b.id==='prev'){S.step--}
+  else if(b.dataset.up){const n=+b.dataset.up;[S.rank[n-1],S.rank[n]]=[S.rank[n],S.rank[n-1]]}
+  else if(b.dataset.dn){const n=+b.dataset.dn;[S.rank[n+1],S.rank[n]]=[S.rank[n],S.rank[n+1]]}
+  else if(b.dataset.cut){S.cutOk[b.dataset.cut]=!S.cutOk[b.dataset.cut]}
+  else if(b.dataset.gen){S.a._gen=b.dataset.gen}
+  else if(b.dataset.ten){S.ten[b.dataset.ten]=b.dataset.g}
+  else if(b.id==='reset'){S=fresh()}
+  else return;
+  save();renderQ();
+});
+$('#qcard').addEventListener('input',e=>{const k=e.target.dataset.f;if(!k)return;S.fin[k]=+e.target.value;const t=FINQ.reduce((a,[x])=>a+S.fin[x],0)||1;FINQ.forEach(([x])=>{if(x!==k)S.fin[x]=Math.round(S.fin[x]*(100-S.fin[k])/Math.max(1,t-S.fin[k]))});FINQ.forEach(([x])=>{const el=$('#fv_'+x);if(el)el.textContent=S.fin[x];if(x!==k){const r=$('#f_'+x);if(r)r.value=S.fin[x]}});save()});
+$('#qside').addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(!b)return;const s=steps()[S.step];$('#srcbox').innerHTML=srcBox(b.dataset.src,s.i.id)});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go}});
+
+/* ---------- spanningen (genuanceerd) ---------- */
+function tensions(){
+  const a=S.a,T=[],sp=spends();
+  const taxUp=['vermogen','bedrijf'].some(k=>['a','b'].includes(a[k]))||a.arbeid==='d';
+  if(sp.length>=2&&!taxUp&&['a','b'].includes(a.saldo)&&!(S.fin.bezuinigen>=50))T.push({id:'t1',h:'Meer uitgeven, niet meer belasten en niet meer lenen',t:`Je kiest voor extra uitgaven op ${sp.length} terreinen, wilt geen hogere belastingen en geen hoger tekort. Dan moet het geld uit bezuinigingen elders komen, en die heb je niet als hoofdbron gekozen.`,nu:'Dit kan deels samengaan via efficiëntiewinst, verschuiving binnen begrotingen of hogere groei. Het CPB laat zien dat groei-effecten van partijplannen op middellange termijn klein zijn (0 tot 0,3%-punt per jaar).',goals:[['saldo','Gezonde overheidsfinanciën'],['_lowtax','Geen hogere belastingen'],...sp.slice(0,2).map(i=>[i.id,'Meer geld voor '+i.dom.toLowerCase()])]});
+  if(['a','b'].includes(a.arbeid)&&!taxUp&&a.saldo==='a')T.push({id:'t2',h:'Lastenverlichting op werk zonder dekking',t:'Je wilt de belasting op werk verlagen, de lasten op vermogen en bedrijven niet verhogen, en het tekort verkleinen. Die drie samen vragen om forse bezuinigingen.',nu:'Lagere belasting op werk kan het arbeidsaanbod vergroten (het CPB rekent dat mee), maar dat verdient zich volgens doorrekeningen niet volledig terug.',goals:[['arbeid','Lagere belasting op werk'],['saldo','Tekort verkleinen']]});
+  if(a.aow==='a'&&['a','b'].includes(a.saldo))T.push({id:'t3',h:'Lagere AOW-leeftijd en een kleiner tekort',t:'Een lagere AOW-leeftijd kost structureel veel geld en verkleint de beroepsbevolking, terwijl je het tekort niet wilt laten oplopen.',nu:'Een gerichte regeling voor zware beroepen is goedkoper dan een algemene verlaging.',goals:[['aow','Lagere AOW-leeftijd'],['saldo','Begrotingsdiscipline']]});
+  if(a.bouwgroen==='c'&&a.stikstof==='a')T.push({id:'t4',h:'Bouwen buiten de stad en strikte stikstofreductie',t:'Bouwen in het buitengebied vraagt stikstofruimte, en die is schaars zolang depositie hoog is.',nu:'Krimp van de veestapel kan juist ruimte vrijmaken voor woningbouw. De spanning is dus minder groot dan het lijkt, maar timing en ruimtegebruik botsen wel.',goals:[['bouwgroen','Snel en veel bouwen'],['stikstof','Natuurherstel']]});
+  if(a.arbmig==='a'&&(['a','b'].includes(a.eigenrisico)||a.onderwijs==='a'||['a','b'].includes(a.defensie)))T.push({id:'t5',h:'Minder arbeidsmigratie en meer publieke diensten',t:'Je wilt arbeidsmigratie sterk beperken en tegelijk meer zorg, onderwijs of defensie. Die sectoren kampen al met personeelstekorten.',nu:'Het beperken van laaggeschoolde migratie raakt deze sectoren minder direct dan bijvoorbeeld de logistiek of landbouw. Hogere arbeidsparticipatie en productiviteit kunnen een deel opvangen.',goals:[['arbmig','Minder arbeidsmigratie'],['eigenrisico','Toegankelijke zorg en publieke diensten']]});
+  if(['a','b'].includes(a.defensie)&&a.os==='a'&&a.omvang==='a')T.push({id:'t6',h:'Een kleinere overheid met meer defensie en ontwikkelingshulp',t:'Je wilt een kleinere publieke sector, maar ook meer geld voor defensie en ontwikkelingshulp. Dan moeten andere terreinen fors krimpen.',nu:'Kan als je bereid bent flink te bezuinigen op bijvoorbeeld zorg of sociale zekerheid.',goals:[['omvang','Kleinere overheid'],['defensie','Defensie'],['os','Ontwikkelingshulp']]});
+  return T;
+}
+
+/* ---------- export ---------- */
+function exportText(){
+  const nl=(x,d=1)=>(Math.round(x*10**d)/10**d).toFixed(d).replace('.',',');const qn=i=>i.q.replace('?','');
+  const lab=a=>{const m=META.find(x=>x[0]===a);return m?m[1]:null};
+  const impT=v=>(IMP.find(x=>x[0]===v)||[,'Belangrijk'])[1];
+  let t=`# Mijn standpunten (stemwijzer, peildatum ${D.meta?.peildatum||'4 december 2026'})\n\nGeëxporteerd op ${new Date().toLocaleDateString('nl-NL')}. Partijstandpunten komen uit de verkiezingsprogramma's voor de Tweede Kamer 2025; bedragen uit CPB en andere genoemde bronnen.\n\n## Antwoorden per vraag\n`;
+  let dom='';
+  D.issues.forEach((i,n)=>{const a=S.a[i.id];
+    if(i.dom!==dom){dom=i.dom;t+=`\n### ${dom}\n`}
+    t+=`\n**${n+1}. ${i.q}**\n`;
+    if(!a){t+=`- Antwoord: niet beantwoord\n`}
+    else{t+=`- Antwoord: ${L.includes(a)?i.opts[L.indexOf(a)]:lab(a)}\n- Gewicht: ${impT(S.imp[i.id]??1)}\n`;
+      const x=D.impl&&L.includes(a)?D.impl.opt[i.id]?.[L.indexOf(a)]:null;
+      if(x){t+=`- Wat dat betekent: ${x.m}\n`;if(x.amt!=null)t+=`- Bedrag: ${x.need?'nodig':x.amt>0?'kost':'levert op'} ongeveer ${nl(Math.abs(x.amt))} mld euro per jaar (${({cpb:'CPB',officieel:'officiële bron',onafh:'onafhankelijke bron',eigen:'eigen rekensom'})[x.lab]||''})\n`}
+      if(L.includes(a)){const ps=D.parties.filter(p=>D.positions[p.id][i.id]?.opt===a).map(p=>p.id);t+=`- Partijen met hetzelfde antwoord: ${ps.join(', ')||'geen'}\n`}}
+    if((S.note?.[i.id]||'').trim())t+=`- Mijn eigen nuance: ${S.note[i.id].trim()}\n`;
+  });
+  const sp=spends();
+  if(sp.length)t+=`\n## Financiering\n\n- Extra uitgaven gekozen bij: ${sp.map(qn).join('; ')}\n- Hoe betalen (verdeling van 100 punten): ${FINQ.map(([k,n])=>`${n} ${S.fin[k]}`).join(', ')}\n`;
+  if(S.rank?.length)t+=`- Volgorde als niet alles kan: ${S.rank.map(id=>{const q=D.issues.find(x=>x.id===id);return q&&qn(q)}).filter(Boolean).join(' > ')}\n`;
+  if(S.lev&&D.impl){const LV=levActive();const T=totals();
+    t+=`\n## Mijn rekening\n\n- Kosten van mijn keuzes: ${nl(T.cost)} mld per jaar\n- Bezuinigingen en belastingen: ${nl(T.rev)} mld per jaar\n- ${T.net>0?'Nog te betalen':'Over'}: ${nl(Math.abs(T.net))} mld per jaar\n`;
+    if(LV.length)t+=`- Gekozen dekking: ${LV.map(l=>`${l.t} (${nl(l.amt)} mld)`).join('; ')}\n`;
+    if(T.open.length)t+=`- Kost ook geld, niet betrouwbaar te becijferen: ${T.open.map(qn).join('; ')}\n`}
+  const TS=tensions();if(TS.length)t+=`\n## Spanningen in mijn voorkeuren\n\n${TS.map(x=>`- ${x.h}: ${x.t}${S.ten[x.id]?` Mijn keuze: ${(x.goals.find(g=>g[0]===S.ten[x.id])||[,S.ten[x.id]])[1]}.`:''}`).join('\n')}\n`;
+  if(answered()>=5){const R=D.parties.map(p=>({p,A:scoreA(p.id)})).filter(r=>r.A.s!=null).sort((x,y)=>y.A.s-x.A.s);
+    t+=`\n## Overeenkomst met partijen (inhoud)\n\n${R.map((r,n)=>`${n+1}. ${r.p.naam}: ${Math.round(r.A.s*100)}%`).join('\n')}\n\nDe stemwijzer is geen stemadvies; de score zegt hoe dicht partijprogramma's bij mijn antwoorden liggen.\n`}
+  return t;
+}
+function showExport(){const t=exportText();let el=document.getElementById('exp');if(el)el.remove();
+  el=document.createElement('div');el.id='exp';el.setAttribute('role','dialog');el.setAttribute('aria-label','Antwoorden exporteren');
+  el.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px';
+  el.innerHTML=`<div class="card" style="max-width:760px;width:100%;max-height:90vh;display:flex;flex-direction:column;gap:10px;background:var(--bg)"><h3 style="margin:0">Je antwoorden exporteren</h3><p class="note" style="margin:0">Download het bestand of kopieer de tekst. Daarmee kun je er bijvoorbeeld een presentatie van laten maken. Er gaat niets naar een server.</p><textarea id="expt" readonly style="flex:1;min-height:300px;font:13px/1.4 ui-monospace,monospace;padding:8px;width:100%;box-sizing:border-box">${esc(t)}</textarea><div class="btns" style="margin:0"><button class="b" id="expdl">Download (.md)</button><button class="b g" id="expcp">Kopieer tekst</button><button class="b g" id="expx">Sluiten</button></div><p class="note" id="expmsg" style="margin:0" aria-live="polite"></p></div>`;
+  document.body.appendChild(el);const msg=m=>{el.querySelector('#expmsg').textContent=m};
+  el.querySelector('#expx').onclick=()=>el.remove();el.onclick=e=>{if(e.target===el)el.remove()};
+  el.querySelector('#expdl').onclick=async()=>{if(window.claude&&window.claude.use){try{const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:'mijn-standpunten.md',data:t});msg('Opgeslagen.');return}}catch(e){msg('Opslaan is afgebroken. Je kunt ook Kopieer tekst gebruiken.');return}}try{const u=URL.createObjectURL(new Blob([t],{type:'text/markdown'}));const a=document.createElement('a');a.href=u;a.download='mijn-standpunten.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);msg('Download gestart. Werkt dat niet, gebruik dan Kopieer tekst.')}catch(e){msg('Downloaden lukt hier niet. Gebruik Kopieer tekst.')}};
+  el.querySelector('#expcp').onclick=async()=>{const ta=el.querySelector('#expt');try{await navigator.clipboard.writeText(t);msg('Gekopieerd.')}catch(e){ta.focus();ta.select();try{document.execCommand('copy');msg('Gekopieerd.')}catch(e2){msg('Selecteer de tekst en kopieer met Ctrl+C of Cmd+C.')}}};
+  el.querySelector('#expt').focus()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-export]'))showExport()});
+/* ---------- scoring ---------- */
+const wOf=i=>{const a=S.a[i.id];if(!a||a==='onbelangrijk'||a==='weetniet')return 0;let w=(S.imp[i.id]??1)*(S.dw[i.dom]??1);if(a==='neutraal'||a==='uitvoering')w*=.5;if(Object.values(S.ten).includes(i.id))w*=2;return w};
+const uPos=i=>{const a=S.a[i.id];return a==='neutraal'||a==='uitvoering'?.5:posx(i,a)};
+function scoreA(pid){let sw=0,sa=0,miss=0,per=[];D.issues.forEach(i=>{const w=wOf(i);if(!w)return;const v=D.positions[pid][i.id];if(!v){miss+=w;return}const ag=1-Math.abs(uPos(i)-posx(i,v.opt));sw+=w;sa+=w*ag;per.push({i,w,ag,v})});const tot=sw+miss;return{s:sw?sa/sw:null,lo:tot?sa/tot:null,hi:tot?(sa+miss)/tot:null,cov:tot?sw/tot:0,per}}
+const clamp=x=>Math.max(-1,Math.min(1,x));
+const code=(k,m)=>m[k]??null;
+function partyFin(p){
+  if(p.fin){const b=D.basis,f=p.fin;return{src:'cpb',lasten:clamp((f.dlast-b.dlast)/15),uitg:clamp((f.duitg-b.duitg)/25),tekort:clamp((b.saldo2030-f.saldo2030)/0.8)}}
+  const ps=D.positions[p.id],g=(k,m)=>ps[k]?m[ps[k].opt]:null;
+  const t=[g('vermogen',{a:1,b:.5,c:0,d:-1}),g('bedrijf',{a:1,b:.5,c:0,d:-1}),g('arbeid',{a:-.5,b:-1,c:0,d:1})].filter(x=>x!=null);
+  return{src:'programma',lasten:t.length?t.reduce((a,b)=>a+b,0)/t.length:null,uitg:g('omvang',{a:-1,b:0,c:1}),tekort:g('saldo',{a:-1,b:0,c:.6,d:1})};
+}
+function userFin(){
+  const a=S.a,m=(k,mm)=>a[k]&&mm[a[k]]!=null?mm[a[k]]:null;
+  const t=[m('vermogen',{a:1,b:.5,c:0,d:-1}),m('bedrijf',{a:1,b:.5,c:0,d:-1}),m('arbeid',{a:-.5,b:-1,c:0,d:1})].filter(x=>x!=null);
+  let lasten=t.length?t.reduce((x,y)=>x+y,0)/t.length:null;
+  let uitg=m('omvang',{a:-1,b:0,c:1});let tekort=m('saldo',{a:-1,b:0,c:.6,d:1});
+  const sp=spends().length;
+  if(sp){const f=S.fin;lasten=(lasten??0)*.5+(f.belasting/100*2-.5)*.5;tekort=(tekort??0)*.6+(f.schuld/100*2-.5)*.4;uitg=uitg==null?Math.min(1,sp/4):uitg*.6+Math.min(1,sp/4)*.4}
+  if(a._gen)tekort=(tekort??0)*.7+({a:-1,b:0,c:1}[a._gen])*.3;
+  return{lasten,uitg,tekort};
+}
+function scoreB(pid){const u=userFin(),p=partyFin(P(pid));const ks=['lasten','uitg','tekort'].filter(k=>u[k]!=null&&p[k]!=null);if(!ks.length)return{s:null,src:p.src,p,u};return{s:1-ks.reduce((a,k)=>a+Math.abs(clamp(u[k])-clamp(p[k])),0)/ks.length/2,src:p.src,p,u}}
+const EMPH={zorg:[['eigenrisico',{a:1,b:.67,c:.33,d:0}]],onderwijs:[['onderwijs',{a:1,b:.67,c:.33,d:0}]],innovatie:[['onderwijs',{a:1,b:.67,c:.33,d:0}]],defensie:[['defensie',{a:1,b:.67,c:0}]],klimaat:[['klimaat',{a:1,b:.67,c:.33,d:0}]],infra:[['mobiliteit',{a:.67,b:1,c:.5}]],socza:[['minloon',{a:1,b:.67,c:.33,d:0}],['socza',{a:1,b:.5,c:0}]],wonen:[['woning',{a:1,b:.67,c:.33,d:0}]]};
+function partyEmph(pid){const ps=D.positions[pid],o={};SIMD.forEach(([d])=>{const v=EMPH[d].map(([k,m])=>ps[k]?m[ps[k].opt]:null).filter(x=>x!=null);o[d]=v.length?v.reduce((a,b)=>a+b,0)/v.length:null});return o}
+function userPrio(){if(S.sim)return Object.fromEntries(SIMD.map(([d])=>[d,S.sim[d]/10]));const o={};SIMD.forEach(([d])=>{const v=EMPH[d].map(([k,m])=>S.a[k]&&m[S.a[k]]!=null?m[S.a[k]]*Math.min(1,(S.imp[k]??1)):null).filter(x=>x!=null);o[d]=v.length?v.reduce((a,b)=>a+b,0)/v.length:null});return o}
+function scoreC(pid,u=userPrio()){const p=partyEmph(pid);const ks=SIMD.map(x=>x[0]).filter(d=>u[d]!=null&&p[d]!=null);return{s:ks.length?1-ks.reduce((a,d)=>a+Math.abs(u[d]-p[d]),0)/ks.length:null,n:ks.length}}
+function dataQ(pid){const ps=Object.values(D.positions[pid]);const cov=ps.length/D.issues.length,conc=ps.filter(v=>v.conc==='C').length/Math.max(1,ps.length),cpb=!!P(pid).cpb;const s=(cov*.4+conc*.3+(cpb?.3:0));return{cov,conc,cpb,lvl:s>.75?'hoog':s>.5?'midden':'laag',dots:s>.75?'●●●':s>.5?'●●○':'●○○'}}
+const pct=x=>x==null?'–':Math.round(x*20)*5+'%';
+
+/* ---------- resultaat ---------- */
+function answered(){return D.issues.filter(i=>wOf(i)).length}
+function renderRes(){renderRes0();$('#res').insertAdjacentHTML('afterbegin','<div class="btns" style="justify-content:flex-end;margin:0 0 8px"><button class="b g" data-export>Exporteer antwoorden</button></div>');const N=D.issues.filter(i=>(S.note[i.id]||'').trim());if(N.length)$('#res').insertAdjacentHTML('beforeend',`<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Jouw eigen nuances</h3><p class="note">Deze tellen niet mee in de scores. Leg ze naast de citaten van partijen bij die vraag.</p>${N.map(i=>`<p><b>${esc(i.q)}</b><br>${esc(S.note[i.id])}</p>`).join('')}</div>`)}
+function renderRes0(){
+  const n=answered();
+  if(n<5){$('#res').innerHTML=`<div class="empty"><h2>Nog te weinig antwoorden</h2><p>Beantwoord minstens vijf vragen met een inhoudelijke keuze. Je kunt ook een voorbeeldprofiel laden om te zien hoe de uitslag werkt. Dat profiel is verzonnen en zegt niets over jou.</p><div class="btns"><button class="b" data-go="vragen">Naar de vragen</button><button class="b g" id="demo">Voorbeeldprofiel laden</button></div></div>`;return}
+  const R=D.parties.map(p=>({p,A:scoreA(p.id),B:scoreB(p.id),C:scoreC(p.id),Q:dataQ(p.id)}));
+  const W=S.w,tw=W.A+W.B+W.C||1;R.forEach(r=>{const parts=[[r.A.s,W.A],[r.B.s,W.B],[r.C.s,W.C]].filter(x=>x[0]!=null);const w=parts.reduce((a,x)=>a+x[1],0);r.T=w?parts.reduce((a,x)=>a+x[0]*x[1],0)/w:null});
+  const sortK=S.sort||'A';R.sort((x,y)=>((sortK==='T'?y.T:y[sortK].s)??-1)-((sortK==='T'?x.T:x[sortK].s)??-1));
+  const top=R[0],sec=R[1];
+  const per=top.A.per.slice().sort((x,y)=>y.w*y.ag-x.w*x.ag);
+  const good=per.filter(x=>x.ag>=.66).slice(0,3),bad=top.A.per.filter(x=>x.ag<=.34).sort((x,y)=>y.w*(1-y.ag)-x.w*(1-x.ag)).slice(0,3);
+  const alt=bad.length?R.slice(1).map(r=>({r,s:bad.reduce((a,b)=>{const v=D.positions[r.p.id][b.i.id];return a+(v?1-Math.abs(uPos(b.i)-posx(b.i,v.opt)):0)},0)})).sort((x,y)=>y.s-x.s)[0]:null;
+  const fb=top.B.s,fa=alt?alt.r.B.s:null;
+  let narr=`Op inhoud sluit <b>${esc(top.p.naam)}</b> het best aan${good.length?`, vooral vanwege je standpunten over ${good.map(x=>esc(x.i.dom.toLowerCase())+' ('+esc(x.i.q.replace('?','').toLowerCase())+')').join(', ')}`:''}.`;
+  if(bad.length)narr+=` Je wijkt af op ${bad.map(x=>esc(x.i.q.replace('?','').toLowerCase())).join(', ')}.`;
+  if(alt)narr+=` Op die punten sluit <b>${esc(alt.r.p.naam)}</b> beter aan${fa!=null&&fb!=null?(fa<fb?', maar die partij wijkt sterker af van je financiële voorkeuren':', en die partij ligt financieel ook dicht bij je'):''}.`;
+  if(fb!=null)narr+=` Financieel scoort ${esc(top.p.id)} ${pct(fb)} overeenkomst met je voorkeuren voor lasten, uitgaven en tekort${top.B.src==='programma'?', afgeleid uit het programma omdat het CPB deze partij niet heeft doorgerekend':''}.`;
+  const T=tensions();
+  const heatDoms=[...new Set(D.issues.map(i=>i.dom))];
+  const top5=R.slice(0,5);
+  const heat=`<div class="scroll"><table class="heat"><thead><tr><th>Beleidsterrein</th>${top5.map(r=>`<th class="n">${esc(r.p.id)}</th>`).join('')}</tr></thead><tbody>${heatDoms.map(d=>{const cells=top5.map(r=>{const x=r.A.per.filter(q=>q.i.dom===d);if(!x.length)return '<td class="c note">–</td>';const v=x.reduce((a,q)=>a+q.ag*q.w,0)/x.reduce((a,q)=>a+q.w,0);return `<td class="c" style="background:color-mix(in srgb,var(--you) ${Math.round(v*55)}%,var(--bg))">${Math.round(v*100)}</td>`}).join('');return `<tr><td>${esc(d)}</td>${cells}</tr>`}).join('')}</tbody></table></div>`;
+  const conc=r=>r.A.per.filter(x=>x.ag<=.5).sort((x,y)=>y.w*(1-y.ag)-x.w*(1-x.ag)).slice(0,3);
+  $('#res').innerHTML=`
+  <div class="grid2"><div><h2>Je uitslag in vier dimensies</h2><p class="narr">${narr}</p>${T.length?`<p class="note">${T.length} mogelijke spanning(en) in je eigen voorkeuren, zie hieronder.</p>`:''}</div>
+  <div class="kpi"><div class="note" style="color:var(--yk)">Beste inhoudelijke match (dimensie A)</div><div class="big">${esc(R.slice().sort((x,y)=>(y.A.s??-1)-(x.A.s??-1))[0].p.naam)}</div><div>op basis van ${n} beantwoorde vragen. De bandbreedte laat zien hoeveel onzeker de score is door ontbrekende partijstandpunten.</div></div></div>
+  <h3>Partijen naast elkaar</h3>
+  <div class="meta">Sorteer op: ${[['A','A. Beleid'],['B','B. Financieel'],['C','C. Prioriteiten'],['T','Gewogen totaal']].map(([k,t])=>`<button class="chip ${sortK===k?'on':''}" data-sort="${k}">${t}</button>`).join('')}</div>
+  <div class="scroll"><table><thead><tr><th>Partij</th><th>A. Beleidsmatige overeenkomst</th><th>B. Financieel</th><th>C. Prioriteiten</th><th>D. Data</th><th class="n">Totaal</th></tr></thead><tbody>
+  ${R.map(r=>`<tr><td><b>${esc(r.p.naam)}</b><br><span class="note">${r.p.zetels} zetels</span></td>
+  <td><div class="bar"><s style="left:${(r.A.lo??0)*100}%;width:${((r.A.hi??0)-(r.A.lo??0))*100}%"></s><i style="width:${(r.A.s??0)*100}%"></i></div><span class="note">${pct(r.A.s)} · dekking ${Math.round(r.A.cov*100)}%</span></td>
+  <td><div class="bar f"><i style="width:${(r.B.s??0)*100}%"></i></div><span class="note">${pct(r.B.s)} · <span class="tag ${r.B.src==='cpb'?'cpb':'niet'}">${r.B.src==='cpb'?'CPB':'programma'}</span></span></td>
+  <td><div class="bar p"><i style="width:${(r.C.s??0)*100}%"></i></div><span class="note">${pct(r.C.s)}</span></td>
+  <td><span class="dots" title="datakwaliteit">${r.Q.dots}</span><br><span class="note">${r.Q.lvl}${r.Q.cpb?'':', niet doorgerekend'}</span></td>
+  <td class="n"><b>${pct(r.T)}</b></td></tr>`).join('')}</tbody></table></div>
+  <details><summary>Gewicht van de dimensies in het totaal aanpassen</summary>${[['A','Beleid'],['B','Financieel'],['C','Prioriteiten']].map(([k,t])=>`<div class="sl"><label for="w_${k}">${t}</label><input type="range" id="w_${k}" min="0" max="100" value="${S.w[k]}" data-w="${k}"><b>${S.w[k]}</b></div>`).join('')}<p class="note">Datakwaliteit (D) telt nooit mee in de score. Het is een indicator van hoe goed de informatie over een partij is, geen oordeel over de partij.</p></details>
+  <h3>Overeenkomst per beleidsterrein (top 5, 0 tot 100)</h3>${heat}
+  <h3>Waar je fundamenteel verschilt: de grootste concessies</h3><div class="cols3">${R.slice(0,3).map(r=>`<div class="card"><b>${esc(r.p.naam)}</b>${conc(r).length?conc(r).map(x=>`<p style="margin:8px 0;font-size:15px"><b>${esc(x.i.q)}</b><br>Jij: ${esc(S.a[x.i.id].length===1?x.i.opts[L.indexOf(S.a[x.i.id])]:'neutraal')}<br>${esc(r.p.id)}: ${esc(x.i.opts[L.indexOf(x.v.opt)])} <span class="note">(p. ${esc(x.v.page)})</span></p>`).join(''):'<p class="note">Geen grote verschillen op je beantwoorde vragen.</p>'}</div>`).join('')}</div>
+  <h3>Spanningen in je eigen voorkeuren</h3>${T.length?T.map(t=>`<div class="tension"><h3>${esc(t.h)}</h3><p>${esc(t.t)}</p><p class="note"><b>Kanttekening:</b> ${esc(t.nu)}</p>${S.ten[t.id]?`<p>Jij koos: <b>${esc(t.goals.find(g=>g[0]===S.ten[t.id])?.[1]||'')}</b> weegt het zwaarst.</p>`:'<p class="note">Beantwoord deze afweging in de slotronde van de vragen.</p>'}</div>`).join(''):'<p class="note">Er zijn geen duidelijke spanningen gevonden in je antwoorden. Dat betekent niet dat je voorkeuren altijd samengaan, alleen dat de regels in deze versie niets vonden.</p>'}
+  <h3>Vergelijk twee of drie partijen</h3><div class="meta">${D.parties.map(p=>`<button class="chip ${S.cmp.includes(p.id)?'on':''}" data-cmp="${esc(p.id)}">${esc(p.id)}</button>`).join('')}</div><div id="cmpbox">${renderCmp()}</div>`;
+}
+function renderCmp(){
+  if(!S.cmp.length)return '<p class="note">Kies maximaal drie partijen.</p>';
+  return `<div class="scroll"><table class="stack"><thead><tr><th>Vraag</th><th>Jij</th>${S.cmp.map(id=>`<th>${esc(id)}</th>`).join('')}</tr></thead><tbody>${D.issues.map(i=>`<tr><td><b>${esc(i.q)}</b></td><td>${S.a[i.id]?esc(S.a[i.id].length===1?i.opts[L.indexOf(S.a[i.id])]:(META.find(m=>m[0]===S.a[i.id])||[,''])[1]):'<span class="note">niet beantwoord</span>'}</td>${S.cmp.map(id=>{const v=D.positions[id][i.id];return `<td>${v?`${esc(i.opts[L.indexOf(v.opt)])} <span class="tag ${v.src==='cpb'?'cpb':''}">${v.src==='cpb'?'CPB':'p. '+esc(v.page)}</span>`:(D.absent?.[id]?.[i.id]?'<span class="note">geen uitspraak in programma (volledig doorzocht)</span>':'<span class="note">geen standpunt gevonden</span>')}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+$('#res').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.sort){S.sort=b.dataset.sort}else if(b.dataset.cmp){const id=b.dataset.cmp;S.cmp=S.cmp.includes(id)?S.cmp.filter(x=>x!==id):[...S.cmp,id].slice(-3)}else if(b.id==='demo'){S=fresh();Object.assign(S.a,{saldo:'b',omvang:'b',vermogen:'c',arbeid:'a',bedrijf:'c',minloon:'b',woning:'b',bouwgroen:'b',eigenrisico:'c',onderwijs:'b',klimaat:'b',kern:'b',stikstof:'b',defensie:'b',oekraine:'b',asiel:'b',europa:'b',aow:'c',hra:'b'});S.imp={saldo:2,defensie:2,klimaat:.5};S.fin={belasting:20,bezuinigen:50,schuld:30}}else return;save();renderRes()});
+$('#res').addEventListener('input',e=>{const k=e.target.dataset.w;if(!k)return;S.w[k]=+e.target.value;save();renderRes();const el=$('#w_'+k);if(el){el.closest('details').open=true;el.focus()}});
+
+/* ---------- financiële vergelijking ---------- */
+function renderFin(){
+  const b=D.basis,ps=D.parties.filter(p=>p.fin),nd=D.parties.filter(p=>!p.fin);
+  const rows=[['saldo2030','EMU-saldo 2030','% bbp','15, tabel 1.4.1',1],['schuld2030','Schuld 2030','% bbp','15',1],['schuld2060','Schuld 2060','% bbp','15',0],['duitg','Uitgavengroei 2027-2030','mld €','11, tabel 1.3.1',1],['dlast','Lastenontwikkeling 2027-2030','mld €','12, tabel 1.3.2',1],['lGez','  waarvan gezinnen','mld €','12',1],['lBedr','  waarvan bedrijven','mld €','12',1],['kkMed','Koopkracht mediaan','%/jr','18, tabel 1.4.3',1],['kkQ1','Koopkracht laagste 20%','%/jr','18',1],['kkQ5','Koopkracht hoogste 20%','%/jr','18',1],['armoede','Armoede 2030','%','18',1],['bbp','Bbp-groei 2027-2030','%/jr','17, tabel 1.4.2',1],['werk','Werkgelegenheid lange termijn','% uren','21, tabel 1.4.6',1]];
+  const chart=(k,t,unit)=>{const all=ps.map(p=>[p.id,p.fin[k]]);const mx=Math.max(...all.map(x=>Math.abs(x[1])),Math.abs(b[k]));return `<div class="card"><b>${t}</b> <span class="note">${unit}, basispad ${f1(b[k])}</span>${all.sort((x,y)=>y[1]-x[1]).map(([id,v])=>`<div class="sl" style="grid-template-columns:5em minmax(0,1fr) 3.2em"><span>${esc(id)}</span><div class="bar"><i style="width:${Math.abs(v)/mx*100}%;background:${v<0?'var(--bad)':'var(--ink)'}"></i></div><span class="n" style="text-align:right">${f1(v)}</span></div>`).join('')}</div>`};
+  $('#fin').innerHTML=`<h2>Wat kosten de plannen, en wie betaalt?</h2><p class="lede">Alle cijfers komen uit CPB, <a href="${esc(D.meta.cpb.url)}">Keuzes in Kaart 2027-2030</a> (oktober 2025), voor de kabinetsperiode 2027-2030 tenzij anders vermeld. Bedragen zijn in prijzen van 2026 en tellen het basispad (ongewijzigd beleid) mee. Het CPB benadrukt dat dit geen ramingen zijn, maar een vergelijking tussen partijen onder dezelfde aannames.</p>
+  <p><span class="tag cpb">CPB</span> officieel doorgerekend. <span class="tag niet">niet doorgerekend</span> ${nd.map(p=>esc(p.id)).join(', ')} hebben hun programma niet laten doorrekenen. Voor hen zijn hier geen cijfers; ze zijn niet even betrouwbaar te vergelijken. NSC is wel doorgerekend maar haalde geen zetels en is weggelaten.</p>
+  <div class="scroll"><table><thead><tr><th>Indicator</th><th class="n">Basis</th>${ps.map(p=>`<th class="n">${esc(p.id)}</th>`).join('')}<th>Bron (pagina)</th></tr></thead><tbody>${rows.map(([k,t,u,pg])=>`<tr><td>${esc(t)} <span class="note">${u}</span></td><td class="n">${f1(b[k])}</td>${ps.map(p=>`<td class="n">${f1(p.fin[k])}</td>`).join('')}<td class="note">CPB p. ${pg}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">Structureel of incidenteel: het CPB noemt de meeste bedragen voor 2030 of als verandering 2027-2030. Schuld 2060 en de lange-termijnwerkgelegenheid zijn structurele effecten. Defensie loopt structureel op naar 19,3 mld in 2035. Een verzilverbare heffingskorting (CU, GL-PvdA, D66) verhoogt de collectieve uitgaven en lasten op EMU-basis (CPB p. 15).</p>
+  <h3>Verdeling: wie profiteert, wie betaalt?</h3><div class="cols3">${chart('saldo2030','Tekort 2030','% bbp')}${chart('schuld2060','Schuld in 2060 (generaties)','% bbp')}${chart('kkQ1','Koopkracht laagste inkomens','%/jr')}${chart('kkQ5','Koopkracht hoogste inkomens','%/jr')}${chart('lBedr','Lasten bedrijven','mld €')}${chart('werk','Werkgelegenheid lange termijn','% uren')}</div>
+  <h3>Hoe lees je dit?</h3><p class="lede">De directe begrotingskosten (uitgaven, lasten) zijn iets anders dan de economische effecten (groei, werkgelegenheid) en de bredere maatschappelijke gevolgen, zoals natuur, gezondheid en veiligheid. Die laatste rekent het CPB grotendeels niet in geld uit. Een hogere schuld in 2060 betekent dat latere generaties meer moeten bijdragen. Minder werkgelegenheid op lange termijn komt meestal door hogere marginale druk of hogere uitkeringen. Dat is een prijs die een partij bewust kan betalen voor minder armoede.</p>`;
+}
+
+/* ---------- simulator ---------- */
+function renderSim(){
+  if(!S.sim)S.sim=Object.fromEntries(SIMD.map(([d])=>[d,5]));
+  const u=userPrio(),R=D.parties.map(p=>({p,C:scoreC(p.id,u),B:scoreB(p.id)})).sort((x,y)=>(y.C.s??-1)-(x.C.s??-1));
+  $('#sim').innerHTML=`<div class="grid2"><div class="card"><h2>Stel je eigen prioriteiten in</h2><p class="note">Dit is geen doorrekening van een alternatieve begroting. De simulator vergelijkt alleen jouw prioriteiten met de richting die partijen in hun programma of de CPB-doorrekening kiezen. Onderzoek en innovatie hebben geen eigen code en gebruiken het onderwijsstandpunt.</p>
+  ${SIMD.map(([d,t])=>`<div class="sl"><label for="s_${d}">${t}</label><input type="range" id="s_${d}" min="0" max="10" value="${S.sim[d]}" data-s="${d}"><b>${S.sim[d]}</b></div>`).join('')}
+  <h3>Hoe betalen?</h3>${FINQ.map(([k,t])=>`<div class="sl"><label for="sf_${k}">${t}</label><input type="range" id="sf_${k}" min="0" max="100" value="${S.fin[k]}" data-sf="${k}"><b>${S.fin[k]}</b></div>`).join('')}
+  <div class="btns"><button class="b g" id="simreset">Terug naar middenstand</button></div></div>
+  <div class="card"><h3 style="margin-top:0">Aansluiting op prioriteiten (C) en financiering (B)</h3>${R.map(r=>`<div class="sl" style="grid-template-columns:6em minmax(0,1fr) 3em"><span>${esc(r.p.id)}</span><div><div class="bar p"><i style="width:${(r.C.s??0)*100}%"></i></div><div class="bar f" style="height:6px;margin-top:3px"><i style="width:${(r.B.s??0)*100}%"></i></div></div><b class="n">${pct(r.C.s)}</b></div>`).join('')}<p class="note">Grijs: prioriteiten. Blauw: financiering (${'B'} gebruikt ook je antwoorden in de vragenlijst). Voor partijen zonder CPB-doorrekening is de financiering afgeleid uit het programma.</p></div></div>`;
+}
+$('#sim').addEventListener('input',e=>{const d=e.target.dataset.s,f=e.target.dataset.sf;if(d)S.sim[d]=+e.target.value;else if(f){S.fin[f]=+e.target.value}else return;save();const id=e.target.id;renderSim();$('#'+id)?.focus()});
+$('#sim').addEventListener('click',e=>{if(e.target.id==='simreset'){S.sim=null;save();renderSim()}});
+
+/* ---------- haalbaarheid ---------- */
+function renderFeas(){
+  const lab={cpb:['cpb','CPB-cijfer'],officieel:['','Officiële regel'],eigen:['eigen','Eigen inschatting'],niet:['niet','Niet doorgerekend']};
+  const g={};D.feasibility.forEach(f=>{(g[f.party]=g[f.party]||[]).push(f)});
+  $('#feas').innerHTML=`<h2>Hoe haalbaar zijn de plannen?</h2><p class="lede">Een plan kan wenselijk zijn en toch lastig uitvoerbaar, door verdragen, EU-recht, personeel, uitvoeringscapaciteit of meerderheden. Elk punt is gelabeld. Een CPB-cijfer of officiële regel is controleerbaar. Een eigen inschatting is een redenering van deze stemwijzer en geen oordeel van een instantie. Deze lijst is niet volledig en telt niet mee in de score.</p>
+  <p class="note">Meerderheden: in de Tweede Kamer zijn 76 zetels nodig. Het kabinet-Jetten (D66, VVD, CDA) heeft er samen 66 en is een minderheidskabinet.</p>
+  <div class="cols3">${Object.entries(g).map(([pid,fs])=>`<div class="card"><b>${pid==='ALLE'?'Geldt voor meerdere partijen':esc(P(pid)?.naam||pid)}</b>${fs.map(f=>`<p style="font-size:15px;margin:10px 0"><span class="tag ${lab[f.label][0]}">${lab[f.label][1]}</span> <b>${esc(D.issues.find(i=>i.id===f.issue)?.dom||'')}</b><br>${esc(f.t)}<br><span class="note">Bron: ${esc(f.src)}</span></p>`).join('')}</div>`).join('')}</div>`;
+}
+
+/* ---------- methode ---------- */
+function renderMeth(){
+  $('#meth').innerHTML=`<h2>Hoe de scores tot stand komen</h2><div class="grid2"><div>
+  <h3>A. Beleidsmatige overeenkomst</h3><p>Elke vraag heeft geordende opties. Jouw keuze en het partijstandpunt krijgen een positie tussen 0 en 1. Overeenkomst = 1 − |verschil|. Het gewicht is belang (0,5, 1 of 2) × terreingewicht. Je keuze in de slotronde verdubbelt het gewicht. Bij "neutraal" en "hangt af van uitvoering" telt de vraag half mee, op het midden. "Onbelangrijk" en "weet niet" tellen niet mee.</p>
+  <p>Ontbreekt een partijstandpunt, dan telt die vraag niet mee voor die partij. De bandbreedte toont het slechtste en beste geval als het ontbrekende standpunt helemaal tegen of helemaal met je mee zou gaan. Een partij met een uitgebreider programma krijgt zo geen voordeel, maar wel een smallere bandbreedte.</p>
+  <h3>B. Financiële overeenkomst</h3><p>Drie assen tussen −1 en +1: lastendruk, uitgavenniveau en tekort. Voor doorgerekende partijen komen ze uit het CPB (verschil met het basispad, geschaald met 15 mld lasten, 25 mld uitgaven en 0,8% bbp tekort). Voor de andere partijen worden ze afgeleid uit de programmacodes en zo gelabeld. Jouw positie komt uit je antwoorden over belastingen, omvang, tekort, de financieringsverdeling en de generatievraag. Score = 1 − gemiddeld verschil / 2.</p>
+  <h3>C. Prioriteitenovereenkomst</h3><p>Voor acht terreinen wordt de uitgavenrichting van een partij afgeleid uit haar standpunten (bijv. eigen risico afschaffen = hoge prioriteit voor zorg). Jouw prioriteit komt uit de simulator of anders uit je antwoorden en belang. Score = 1 − gemiddeld verschil.</p>
+  <h3>D. Databetrouwbaarheid</h3><p>Dekking (aandeel vragen met een gevonden standpunt, 40%), concreetheid (aandeel concrete maatregelen, 30%) en CPB-doorrekening (30%). D telt nooit mee in de overeenkomstscores.</p>
+  <h3>Wat dit model niet kan</h3><p>Scores zijn afgerond op 5%. Kleine verschillen zeggen weinig. De codering van programmatekst in opties is een interpretatie. Elke codering heeft daarom een letterlijk citaat en paginanummer, zodat je hem kunt controleren.</p></div>
+  <div><h3>Bronnen en status</h3><p>Peildatum ${esc(D.meta.peildatum)}. ${esc(D.meta.verkiezing)}</p><ul>${D.parties.map(p=>`<li><a href="${esc(p.programma.url)}">${esc(p.naam)}: ${esc(p.programma.titel)}</a>${p.cpb?` · <a href="${esc(p.cpb.url)}">CPB-hoofdstuk</a> (p. ${esc(p.cpb.paginas)})`:' · <span class="tag niet">niet doorgerekend</span>'} · ${Object.keys(D.positions[p.id]).length}/${D.issues.length} standpunten</li>`).join('')}</ul>
+  <p><a href="${esc(D.meta.cpb.url)}">${esc(D.meta.cpb.titel)}</a><br><a href="${esc(D.meta.pbl.url)}">${esc(D.meta.pbl.titel)}</a><br><a href="${esc(D.meta.uitslag.url)}">${esc(D.meta.uitslag.titel)}</a></p>
+  <h3>Controle en bekende beperkingen</h3><p class="note">Voor ${D.meta.volledig_gecontroleerd.join(', ')} is elk citaat letterlijk teruggezocht in de volledige programmatekst en is het paginanummer gecontroleerd. Waar een programma over een thema niets zegt, staat dat er expliciet bij. Een paar standpunten van D66 komen uit de officiële Engelse versie van het programma, en enkele Oekraïne-standpunten uit de Clingendael-analyse; dat staat bij het citaat. Een standpunt dat we alleen afleiden uit een algemene of indirecte formulering is gemarkeerd als vaag, zodat je het citaat zelf kunt wegen.</p>
+  <h3>Bijwerken voor een nieuwe verkiezing</h3><p class="note">Alle inhoud staat in data.json (partijen, vragen, posities met citaat en pagina, CPB-cijfers, haalbaarheid). Vervang dat bestand en de app past zich aan.</p></div></div>`;
+}
+
+/* ---------- routing ---------- */
+const views=['vragen','resultaat','financien','simulator','haalbaarheid','methode'];
+function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'vragen';document.querySelectorAll('section[data-v]').forEach(s=>s.classList.toggle('on',s.dataset.v===v));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===v));({vragen:renderQ,resultaat:renderRes,financien:renderFin,simulator:renderSim,haalbaarheid:renderFeas,methode:renderMeth})[v]();}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;S=Object.assign(fresh(),load()||{});
+  const n=Object.values(D.positions).reduce((a,v)=>a+Object.keys(v).length,0);
+  $('#status').innerHTML=`<span>Peildatum <b>${esc(D.meta.peildatum)}</b></span><span><b>${D.parties.length}</b> partijen met zetels, <b>${D.parties.filter(p=>p.cpb).length}</b> doorgerekend door het CPB</span><span><b>${n}</b> van ${D.parties.length*D.issues.length} standpunten gevonden met citaat en pagina</span><span>Alle programma's volledig doorzocht, elk citaat gecontroleerd</span><span>Programma's TK 2025, nog geen nieuwe verkiezing uitgeschreven</span>`;
+  route()}).catch(()=>{$('#status').textContent='De gegevens (data.json) konden niet worden geladen.'});
+}
+</script>
+</body>
+</html>

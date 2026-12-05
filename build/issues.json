@@ -1,0 +1,518 @@
+[
+ {
+  "id": "saldo",
+  "dom": "Overheidsfinanciën",
+  "q": "Hoeveel begrotingstekort accepteer je?",
+  "intro": "Bij ongewijzigd beleid is het tekort in 2030 volgens het CPB 2,5% van het bbp en loopt de staatsschuld op lange termijn sterk op (126% bbp in 2060). Minder tekort betekent nu minder uitgeven of meer belasting heffen. Meer tekort betekent dat toekomstige belastingbetalers meer rente en aflossing dragen.",
+  "opts": [
+   "Tekort actief verkleinen, ook als dat nu pijn doet",
+   "Ongeveer het huidige pad, binnen de Europese regels",
+   "Iets meer tekort accepteren voor investeringen",
+   "Europese begrotingsregels zijn voor mij geen harde grens"
+  ],
+  "pro": "Ruimte voor investeringen nu; lage rente op Nederlandse schuld; schuld is internationaal laag (circa 50% bbp in 2030).",
+  "con": "Hogere rentelasten later, minder buffer voor een volgende crisis, lasten verschuiven naar jongere generaties.",
+  "geld": "Elke 0,1% bbp tekort is ruwweg 1,2 miljard euro per jaar (bbp circa 1.200 miljard; eigen omrekening).",
+  "fin": true
+ },
+ {
+  "id": "omvang",
+  "dom": "Overheidsfinanciën",
+  "q": "Hoe groot moet de publieke sector zijn?",
+  "intro": "De collectieve uitgaven stijgen bij ongewijzigd beleid door vergrijzing, zorg en defensie. De vraag is of je die groei wilt afremmen, volgen of juist versterken.",
+  "opts": [
+   "Kleiner: minder taken en uitgaven",
+   "Ongeveer gelijk aan het huidige pad",
+   "Groter: meer publieke voorzieningen"
+  ],
+  "pro": "Kleiner: lagere lasten, meer ruimte voor private keuzes. Groter: sterkere voorzieningen en herverdeling.",
+  "con": "Kleiner: minder voorzieningen, wachtlijsten. Groter: hogere belastingen of meer schuld.",
+  "geld": "Volgens het CPB lopen de partijplannen uiteen van 20,6 tot 77,2 miljard euro extra uitgaven in 2027-2030 (basispad 30,4).",
+  "fin": true
+ },
+ {
+  "id": "vermogen",
+  "dom": "Belastingen",
+  "q": "Hoe zwaar wil je vermogen belasten (sparen, beleggen, aandelen en erfenissen)?",
+  "intro": "Belasting op arbeid is in Nederland relatief hoog, die op vermogen relatief laag en versnipperd. Meer vermogensbelasting kan werk ontlasten, maar vermogenden en ondernemers zijn mobiel en waarderingsvraagstukken zijn lastig. Deze vraag gaat over vermogen. Over het tarief voor hoge inkomens gaat de volgende vraag.",
+  "opts": [
+   "Fors verhogen",
+   "Gematigd verhogen",
+   "Ongeveer gelijk laten",
+   "Verlagen (bijvoorbeeld erf- of schenkbelasting afschaffen)"
+  ],
+  "pro": "Verhogen: werk ontlasten, ongelijkheid verkleinen. Verlagen: investeringen en familiebedrijven sparen.",
+  "con": "Verhogen: risico op vertrek van kapitaal, uitvoering box 3 lastig. Verlagen: minder inkomsten, meer vermogensongelijkheid.",
+  "geld": "In de CPB-doorrekening varieert de lastenverandering op vermogen en winst van -9,9 tot +48 miljard euro (2027-2030).",
+  "fin": true,
+  "tax": true
+ },
+ {
+  "id": "topinkomen",
+  "dom": "Belastingen",
+  "q": "Moeten hoge inkomens een hoger belastingtarief betalen?",
+  "intro": "Nederland heeft in box 1 twee schijven, met een toptarief van bijna 50%. Een extra schijf voor topinkomens vergroot de herverdeling. Eén tarief voor iedereen (vlaktaks) maakt het stelsel eenvoudiger, maar verschuift lasten naar lagere inkomens, tenzij de belastingvrije voet hoog is.",
+  "opts": [
+   "Hoger: een extra schijf of hoger toptarief",
+   "Ongeveer gelijk laten",
+   "Lager, of één tarief voor iedereen (vlaktaks)"
+  ],
+  "pro": "Hoger: sterkste schouders dragen meer, minder ongelijkheid. Lager of vlaktaks: werken en meer verdienen loont meer, eenvoud.",
+  "con": "Hoger: topinkomens kunnen uitwijken (bijvoorbeeld via een eigen bv), opbrengst onzeker. Lager of vlaktaks: kost geld of verschuift lasten naar lage en middeninkomens.",
+  "geld": "Van de doorgerekende partijen kiest geen enkele voor een vlaktaks; FvD (niet doorgerekend) wil 20% vlaktaks.",
+  "fin": true,
+  "tax": true
+ },
+ {
+  "id": "arbeid",
+  "dom": "Belastingen",
+  "q": "Wat moet er met de belasting op werk gebeuren?",
+  "intro": "Lagere belasting op werk vergroot de prikkel om (meer) te werken. Gerichte verlaging voor lage inkomens vermindert armoede maar kan de marginale druk bij stijgend inkomen verhogen; brede verlaging helpt iedereen maar kost meer.",
+  "opts": [
+   "Verlagen, vooral voor lage en middeninkomens",
+   "Breed verlagen, eenvoudiger stelsel (richting vlaktaks)",
+   "Ongeveer gelijk laten",
+   "Verhogen om voorzieningen te betalen"
+  ],
+  "pro": "Verlagen: meer koopkracht en arbeidsaanbod.",
+  "con": "Verlagen kost geld dat elders gevonden moet worden; inkomensafhankelijke kortingen geven hoge marginale druk.",
+  "geld": "Partijen verlagen de lasten op inkomen en arbeid volgens het CPB met 0 tot ruim 59 miljard euro (2027-2030).",
+  "fin": true,
+  "tax": true
+ },
+ {
+  "id": "bedrijf",
+  "dom": "Economie en ondernemen",
+  "q": "Moeten bedrijven meer of minder belasting betalen?",
+  "intro": "Hogere lasten voor bedrijven leveren veel op, maar kunnen investeringen en het vestigingsklimaat raken. Lagere lasten kunnen groei steunen, maar moeten elders worden gedekt.",
+  "opts": [
+   "Fors verhogen (vooral grote en vervuilende bedrijven)",
+   "Gericht verhogen (aftrekposten en vrijstellingen schrappen)",
+   "Ongeveer gelijk laten",
+   "Verlagen voor een sterker vestigingsklimaat"
+  ],
+  "pro": "Verhogen: bedrijven dragen bij aan publieke kosten; minder belastingontwijking. Verlagen: investeringen en banen.",
+  "con": "Verhogen: lagere lonen of investeringen op termijn; deel wordt afgewenteld. Verlagen: minder inkomsten.",
+  "geld": "Volgens het CPB lopen de bedrijfslasten uiteen van -31 tot +26 miljard euro (2027-2030).",
+  "fin": true,
+  "tax": true
+ },
+ {
+  "id": "minloon",
+  "dom": "Arbeid en sociale zekerheid",
+  "q": "Moeten het minimumloon en de uitkeringen omhoog?",
+  "intro": "Deze vraag gaat over de hoogte. Over wie een uitkering krijgt, hoe lang en onder welke voorwaarden gaat de volgende vraag. Een hoger minimumloon verhoogt via de koppeling ook AOW en bijstand. Dat vermindert armoede, maar kost de overheid geld en kan banen aan de onderkant van de arbeidsmarkt raken.",
+  "opts": [
+   "Fors verhogen",
+   "Beperkt verhogen",
+   "Gelijk houden (huidige koppeling)",
+   "Versoberen of minder snel laten stijgen"
+  ],
+  "pro": "Minder armoede, hogere bestaanszekerheid.",
+  "con": "Hogere uitgaven sociale zekerheid; mogelijk minder werkgelegenheid voor laagproductieve banen.",
+  "geld": "Een hoger minimumloon werkt door op AOW en uitkeringen; het CPB rekent D66 en CU met +5% en Volt met +11,6%.",
+  "spend": [
+   0,
+   1
+  ],
+  "sim": "socza"
+ },
+ {
+  "id": "voorwaarden",
+  "dom": "Arbeid en sociale zekerheid",
+  "q": "Hoe streng moeten de voorwaarden voor een uitkering zijn?",
+  "intro": "Los van de hoogte: wie krijgt een uitkering, hoe lang, en wat wordt er in ruil gevraagd? Denk aan de duur van de WW, de plicht om werk te zoeken of te aanvaarden, een tegenprestatie in de bijstand en de controle op fraude.",
+  "opts": [
+   "Minder streng: meer vertrouwen, minder verplichtingen en controles",
+   "Ongeveer zoals nu",
+   "Strenger: wie kan werken moet werken, kortere WW, harder optreden bij weigeren en misbruik",
+   "Werk garanderen: wie geen baan vindt, krijgt een basisbaan (gesubsidieerd werk, vaak bij overheid of sociaal bedrijf)"
+  ],
+  "pro": "Minder streng: minder onterechte sancties en stress, mensen houden ruimte om passend werk te zoeken. Strenger: sterkere prikkel om te werken, meer draagvlak voor het vangnet, lagere uitgaven. Basisbaan: niemand aan de kant, wel werk in ruil voor inkomen.",
+  "con": "Minder streng: zwakkere werkprikkel, kans op misbruik. Strenger: meer controle en sancties raken ook mensen die zich vergissen; de fraudeaanpak bij de toeslagen liep volledig uit de hand. Basisbaan: kost geld en begeleiding, risico op verdringing van gewone banen.",
+  "geld": "Het CPB berekende in september 2026 dat een WW van 12 in plaats van 24 maanden structureel 1,3 mld per jaar oplevert. Vastgestelde uitkeringsfraude is klein: 54 miljoen euro in 2023.",
+  "spend": [
+   0,
+   3
+  ],
+  "sim": "socza"
+ },
+ {
+  "id": "socza",
+  "dom": "Arbeid en sociale zekerheid",
+  "q": "Welke richting voor sociale zekerheid en toeslagen?",
+  "intro": "Het toeslagenstelsel is complex en fraudegevoelig. Alternatieven zijn een basisbedrag of huishoudtoelage, een budgetneutrale hervorming of versobering met nadruk op werk.",
+  "opts": [
+   "Uitbreiden met meer geld (bijv. basisinkomen of basisbedrag)",
+   "Hervormen en vereenvoudigen, ongeveer budgetneutraal",
+   "Versoberen: minder uitgeven aan sociale zekerheid (bijv. kortere WW)"
+  ],
+  "pro": "Uitbreiden: meer zekerheid, minder armoede. Versoberen: sterkere werkprikkel, lagere kosten.",
+  "con": "Uitbreiden: hoge kosten en mogelijk minder arbeidsaanbod. Versoberen: meer inkomensonzekerheid.",
+  "geld": "Volgens het CPB verschilt de groei van uitgaven aan sociale zekerheid tussen partijen van 0,2 tot 39,4 miljard euro (2027-2030).",
+  "spend": [
+   0
+  ],
+  "sim": "socza"
+ },
+ {
+  "id": "arbmig",
+  "dom": "Arbeid en sociale zekerheid",
+  "q": "Hoe ga je om met arbeidsmigratie?",
+  "intro": "Arbeidsmigranten vullen tekorten in bijvoorbeeld de logistiek, landbouw en techniek, maar zetten woningmarkt en voorzieningen onder druk. Kennismigranten dragen bij aan innovatie.",
+  "opts": [
+   "Sterk beperken (quota of verbod buiten de EU)",
+   "Strenger reguleren (uitzendbranche, huisvesting)",
+   "Ongeveer het huidige beleid",
+   "Ruimer, vooral voor kennismigranten"
+  ],
+  "pro": "Beperken: minder druk op wonen en lagere lonen. Ruimer: arbeidsmarkttekorten en innovatie.",
+  "con": "Beperken: tekorten, minder groei; binnen de EU geldt vrij verkeer. Ruimer: meer druk op voorzieningen.",
+  "geld": "Het CPB geeft geen bedragen voor migratie, wel kwalitatieve effecten op het arbeidsaanbod."
+ },
+ {
+  "id": "woning",
+  "dom": "Wonen",
+  "q": "Wie moet de woningbouw sturen?",
+  "intro": "Het woningtekort loopt in de honderdduizenden. Meer overheidsregie kan sneller en betaalbaarder bouwen, maar kost publiek geld en kan investeerders afschrikken. Meer markt kan sneller bouwen, maar stuurt minder op betaalbaarheid. Over huurregels gaat de volgende vraag.",
+  "opts": [
+   "Overheid neemt het heft in handen: publieke bouw en sterke regie",
+   "Regie van het Rijk, bouwen met corporaties en marktpartijen",
+   "Meer ruimte voor de markt, minder regels",
+   "Overheid stapt grotendeels terug"
+  ],
+  "pro": "Regie: betaalbaarheid en zekerheid voor huurders. Markt: sneller bouwen, meer aanbod.",
+  "con": "Regie: minder private investeringen. Markt: hogere huren en minder bescherming.",
+  "geld": "Volgens het CPB stijgt het woningaanbod op lange termijn bij partijen met hogere woningbouwsubsidies (VVD, NSC, D66, CDA, CU, Volt).",
+  "spend": [
+   0
+  ],
+  "sim": "wonen"
+ },
+ {
+  "id": "huur",
+  "dom": "Wonen",
+  "q": "Hoe streng moeten huren gereguleerd worden?",
+  "intro": "Sinds 2024 geldt de Wet betaalbare huur: ook voor veel middenhuurwoningen is de maximale huur gebonden aan een puntenstelsel. Strengere regels beschermen huurders, maar verhuurders verkopen sneller en investeren minder. Minder regels kan het aanbod vergroten, met hogere huren als risico.",
+  "opts": [
+   "Strenger: huren bevriezen of verlagen, regulering uitbreiden",
+   "Ongeveer zoals nu (Wet betaalbare huur)",
+   "Versoepelen of de Wet betaalbare huur afschaffen"
+  ],
+  "pro": "Strenger: betaalbaarheid en zekerheid voor huurders. Versoepelen: meer private investeringen en meer huuraanbod.",
+  "con": "Strenger: minder nieuwe huurwoningen van beleggers, verkoop van verhuurde woningen. Versoepelen: hogere huren in het middensegment.",
+  "geld": "Een huurbevriezing kost corporaties en verhuurders inkomsten; corporaties moeten dan vaak gecompenseerd worden, bijvoorbeeld via lagere belasting.",
+  "spend": [
+   0
+  ]
+ },
+ {
+  "id": "bouwgroen",
+  "dom": "Wonen",
+  "q": "Waar moeten nieuwe woningen komen?",
+  "intro": "Binnenstedelijk bouwen spaart natuur en landbouwgrond, maar is duur en traag. Bouwen in het weiland is sneller en goedkoper, maar raakt landschap, natuur en infrastructuur.",
+  "opts": [
+   "Vooral binnen bestaande steden en dorpen",
+   "Beide, afhankelijk van de plek",
+   "Ook ruim buiten de stad en in nieuwe steden"
+  ],
+  "pro": "Binnenstedelijk: groen en open ruimte blijven. Buiten de stad: meer en goedkopere woningen.",
+  "con": "Binnenstedelijk: hoge kosten, beperkte capaciteit. Buiten de stad: verlies aan natuur en landbouwgrond, nieuwe infrastructuur nodig."
+ },
+ {
+  "id": "hra",
+  "dom": "Wonen",
+  "q": "Wat gebeurt er met de hypotheekrenteaftrek?",
+  "intro": "De aftrek kost jaarlijks miljarden en drijft volgens veel economen de huizenprijzen op. Afbouwen verlaagt de lasten elders, maar raakt huidige huiseigenaren, en de snelheid maakt veel uit.",
+  "opts": [
+   "Snel afschaffen (binnen enkele jaren)",
+   "Geleidelijk afbouwen (10 tot 30 jaar)",
+   "Handhaven",
+   "Verruimen"
+  ],
+  "pro": "Afbouwen: eerlijker belasting tussen huurders en kopers, lagere prijzen op termijn, opbrengst voor lastenverlichting.",
+  "con": "Afbouwen: hogere woonlasten voor huidige eigenaren, risico op prijsdaling en onderwaarde.",
+  "geld": "Het CPB rekent afbouw bij D66 (12 jaar), CU (15 jaar), CDA (30 jaar) en Volt (4 jaar).",
+  "fin": true
+ },
+ {
+  "id": "eigenrisico",
+  "dom": "Zorg",
+  "q": "Wat moet er met het eigen risico in de zorg gebeuren?",
+  "intro": "Het eigen risico is nu 385 euro. Bij ongewijzigd beleid daalt het volgens het CPB naar circa 170 euro in 2030. Een lager eigen risico maakt zorg toegankelijker, maar verhoogt premies en collectieve uitgaven en kan het zorggebruik laten stijgen.",
+  "opts": [
+   "Afschaffen",
+   "Verlagen (zoals in het huidige beleid)",
+   "Op ongeveer 385 euro houden of per behandeling begrenzen",
+   "Verhogen (bijv. naar 440 euro)"
+  ],
+  "pro": "Lager: zorg toegankelijker voor lage inkomens en chronisch zieken. Hoger: lagere premies, kostenbewustzijn.",
+  "con": "Lager: hogere premies en zorguitgaven. Hoger: mensen kunnen zorg mijden.",
+  "geld": "VVD, CDA, Volt en JA21 verhogen het naar 440 euro, D66, SGP en CU houden het op 385 euro, GL-PvdA en BBB volgen de verlaging (CPB, hoofdlijnen p. 22-23).",
+  "spend": [
+   0,
+   1
+  ],
+  "sim": "zorg"
+ },
+ {
+  "id": "zorgstelsel",
+  "dom": "Zorg",
+  "q": "Hoeveel marktwerking hoort in de zorg?",
+  "intro": "Het huidige stelsel werkt met concurrerende zorgverzekeraars. Critici wijzen op bureaucratie en winst, voorstanders op keuzevrijheid en doelmatigheid. Een stelselwijziging kost jaren en veel uitvoeringscapaciteit.",
+  "opts": [
+   "Nationaal zorgfonds, einde van concurrerende verzekeraars",
+   "Minder marktwerking binnen het huidige stelsel",
+   "Huidig stelsel, knelpunten oplossen",
+   "Meer marktwerking en eigen verantwoordelijkheid"
+  ],
+  "pro": "Minder markt: minder bureaucratie en winst. Meer markt: efficiency en keuze.",
+  "con": "Stelselwijziging: grote uitvoeringsrisico's. Meer markt: risico voor toegankelijkheid.",
+  "geld": "Geen eenduidige CPB-raming van de stelselkeuze zelf."
+ },
+ {
+  "id": "onderwijs",
+  "dom": "Onderwijs en innovatie",
+  "q": "Hoeveel geld moet naar onderwijs en onderzoek?",
+  "intro": "Investeringen in onderwijs en onderzoek renderen vaak pas na jaren, terwijl de kosten direct zijn. Het CPB rekent die lange-termijneffecten op groei slechts gedeeltelijk mee.",
+  "opts": [
+   "Fors meer",
+   "Iets meer",
+   "Ongeveer gelijk",
+   "Bezuinigen (bijv. hoger onderwijs, internationale studenten)"
+  ],
+  "pro": "Meer: betere kansen, hogere productiviteit op termijn. Minder: ruimte voor andere prioriteiten.",
+  "con": "Meer: geld moet ergens vandaan, effect onzeker en traag. Minder: risico op lagere kwaliteit en verdienvermogen.",
+  "geld": "Volgens het CPB lopen de onderwijsuitgaven uiteen van -0,4 tot +6,2 miljard euro (2027-2030; basispad 1,1).",
+  "spend": [
+   0,
+   1
+  ],
+  "sim": "onderwijs"
+ },
+ {
+  "id": "klimaat",
+  "dom": "Klimaat en energie",
+  "q": "Welk tempo kies je voor klimaatbeleid?",
+  "intro": "Sneller verduurzamen vraagt nu investeringen, subsidies, normen en heffingen. Het kan energieafhankelijkheid en toekomstige schade verminderen, maar kost huishoudens en bedrijven op korte termijn geld en kan productie naar het buitenland verplaatsen.",
+  "opts": [
+   "Ambitieuzer dan de huidige doelen",
+   "De huidige doelen halen",
+   "Doelen versoepelen, betaalbaarheid voorop",
+   "Nationaal klimaatbeleid grotendeels schrappen"
+  ],
+  "pro": "Sneller: minder uitstoot, minder afhankelijkheid van fossiele import. Trager: lagere lasten nu, sterkere concurrentiepositie.",
+  "con": "Sneller: hogere kosten, risico op weglekeffecten (PBL). Trager: doelen uit zicht, later hogere kosten.",
+  "geld": "PBL: GL-PvdA, D66, CU en Volt realiseren een veel grotere reductie dan het basispad; bij BBB en JA21 nemen de emissies toe.",
+  "spend": [
+   0
+  ],
+  "sim": "klimaat"
+ },
+ {
+  "id": "kern",
+  "dom": "Klimaat en energie",
+  "q": "Welke rol voor kernenergie?",
+  "intro": "Kerncentrales leveren CO2-arme stroom die niet afhankelijk is van weer, maar zijn duur, kennen lange bouwtijden en laten afval achter.",
+  "opts": [
+   "Fors uitbreiden (vier of meer centrales)",
+   "Beperkt (enkele of kleine centrales)",
+   "Geen nieuwe kerncentrales"
+  ],
+  "pro": "Leveringszekerheid, weinig ruimte nodig, CO2-arm.",
+  "con": "Hoge kosten, bouwtijd van meer dan tien jaar, afvalvraagstuk."
+ },
+ {
+  "id": "stikstof",
+  "dom": "Landbouw en natuur",
+  "q": "Hoe pak je de stikstofproblematiek aan?",
+  "intro": "Stikstofdepositie op natuur moet volgens Europese en Nederlandse regels omlaag; dat blokkeert ook woningbouw en infrastructuur. Opties variëren van krimp van de veestapel tot innovatie of het loslaten van de normen.",
+  "opts": [
+   "Krimp veestapel, zo nodig gedwongen, met heffingen",
+   "Vrijwillige uitkoop plus zones rond natuur",
+   "Innovatie, geen krimp",
+   "Stikstofnormen schrappen of loslaten"
+  ],
+  "pro": "Krimp: snelle en zekere reductie. Innovatie: behoud van boerenbedrijven en export.",
+  "con": "Krimp: grote gevolgen voor boeren en platteland, juridisch lastig bij dwang. Normen loslaten: botst met EU-Habitatrichtlijn, vergunningen blijven onzeker.",
+  "geld": "PBL: GL-PvdA, D66, CU en Volt zetten forse stappen; bij BBB en JA21 geen extra ammoniakdaling."
+ },
+ {
+  "id": "defensie",
+  "dom": "Defensie en veiligheid",
+  "q": "Hoeveel geld voor defensie?",
+  "intro": "Nederland heeft in NAVO-verband afgesproken toe te groeien naar 3,5% bbp kerndefensie in 2035. Het CPB rekent dat als circa 19,3 miljard euro extra in 2035. Dat geld kan niet naar andere doelen.",
+  "opts": [
+   "Meer dan de NAVO-norm",
+   "De NAVO-norm van 3,5%",
+   "Minder dan de NAVO-norm"
+  ],
+  "pro": "Afschrikking, bondgenootschap, veiligheid in een onrustiger wereld.",
+  "con": "Hoge structurele kosten, personeelstekort bij Defensie, verdringing van andere uitgaven.",
+  "geld": "Alle tien doorgerekende partijen volgen in de CPB-doorrekening de NAVO-norm (JA21 met een lager tussenpad in 2030).",
+  "spend": [
+   0,
+   1
+  ],
+  "sim": "defensie"
+ },
+ {
+  "id": "oekraine",
+  "dom": "Defensie en veiligheid",
+  "q": "Wat doe je met de steun aan Oekraïne?",
+  "intro": "Nederland is een grote donor van militaire en financiële steun. Doorgaan kost geld en kan escalatierisico's meebrengen; stoppen kan de Europese veiligheid en geloofwaardigheid schaden.",
+  "opts": [
+   "Uitbreiden",
+   "Handhaven",
+   "Afbouwen of stoppen"
+  ],
+  "pro": "Steun: Europese veiligheid, afschrikking. Stoppen: geld voor eigen prioriteiten, minder betrokkenheid.",
+  "con": "Steun: kosten en risico's. Stoppen: veiligheidsrisico op langere termijn."
+ },
+ {
+  "id": "os",
+  "dom": "Europa en de wereld",
+  "q": "Hoeveel ontwikkelingshulp?",
+  "intro": "Ontwikkelingssamenwerking is al verlaagd. Verder verlagen levert geld op voor andere doelen; verhogen sluit aan bij de internationale norm van 0,7% bnp.",
+  "opts": [
+   "Verhogen (richting 0,7%)",
+   "Ongeveer gelijk",
+   "Flink verlagen",
+   "Afschaffen"
+  ],
+  "pro": "Verhogen: armoedebestrijding, stabiliteit, invloed. Verlagen: geld voor binnenlandse prioriteiten.",
+  "con": "Verhogen: kost geld. Verlagen: minder invloed en minder steun voor de armsten.",
+  "geld": "Volgens het CPB bezuinigen VVD, BBB en JA21 circa 4 miljard euro op internationale samenwerking in 2030.",
+  "spend": [
+   0
+  ]
+ },
+ {
+  "id": "asiel",
+  "dom": "Migratie",
+  "q": "Welke koers in asielbeleid?",
+  "intro": "Asielbeleid wordt sterk bepaald door internationale verdragen en EU-recht. De keuze gaat over de balans tussen beperken van instroom, humaniteit en wat juridisch en praktisch uitvoerbaar is.",
+  "opts": [
+   "Asielstop of zeer strenge nationale maatregelen",
+   "Fors beperken binnen EU-kaders",
+   "Gecontroleerd en humaan, Europees migratiepact uitvoeren",
+   "Ruimer en humaner"
+  ],
+  "pro": "Beperken: minder druk op opvang, woningen en voorzieningen. Ruimer: bescherming van vluchtelingen.",
+  "con": "Asielstop: botst met Vluchtelingenverdrag, EVRM en EU-recht. Ruimer: meer druk op opvang en huisvesting.",
+  "geld": "Het CPB geeft geen bedragen voor asielmaatregelen."
+ },
+ {
+  "id": "europa",
+  "dom": "Europa en de wereld",
+  "q": "Welke rol voor de Europese Unie?",
+  "intro": "Veel grote vraagstukken (defensie, handel, klimaat, migratie) spelen op Europees niveau. Meer EU geeft meer schaal en slagkracht; minder EU geeft meer nationale beleidsvrijheid. Deze vraag gaat over bevoegdheden. Over gezamenlijk lenen gaat de volgende vraag.",
+  "opts": [
+   "Verdere integratie, richting federaal Europa",
+   "Meer samenwerking op enkele terreinen",
+   "Huidige rol, terughoudend met nieuwe stappen",
+   "Minder bevoegdheden voor de EU",
+   "Uittreden (Nexit)"
+  ],
+  "pro": "Meer EU: schaal, handel, veiligheid. Minder EU: zeggenschap, democratische nabijheid.",
+  "con": "Meer EU: minder nationale controle, hogere afdrachten. Minder of Nexit: economische schade, minder invloed."
+ },
+ {
+  "id": "euschuld",
+  "dom": "Europa en de wereld",
+  "q": "Mag de EU samen geld lenen, waarvoor alle lidstaten garant staan?",
+  "intro": "De EU leende voor het coronaherstelfonds voor het eerst op grote schaal samen. Nu gaat het om lenen voor defensie, energie en investeringen. Samen lenen is vaak goedkoper en maakt grote projecten mogelijk, maar Nederland staat mee garant en betaalt mee aan rente en aflossing.",
+  "opts": [
+   "Ja, ook structureel (voor investeringen, klimaat of defensie)",
+   "Alleen tijdelijk, in noodsituaties of voor afgebakende doelen",
+   "Nee, geen gezamenlijke Europese schulden"
+  ],
+  "pro": "Samen lenen: lagere rente voor zwakkere landen, slagkracht bij crises, grote gezamenlijke investeringen zoals defensie. Niet samen lenen: elk land draagt zijn eigen schuld, geen risico voor andermans begroting.",
+  "con": "Samen lenen: Nederland staat garant voor schulden die het niet zelf beheerst, en betaalt mee aan aflossing. Niet samen lenen: grote Europese projecten komen niet of trager van de grond.",
+  "geld": "Het coronaherstelfonds kost de EU in 2028-2034 168 miljard euro aan rente en aflossing. Nederland heeft 6,4% van het EU-bni.",
+  "spend": [
+   0
+  ]
+ },
+ {
+  "id": "mobiliteit",
+  "dom": "Infrastructuur en mobiliteit",
+  "q": "Wat moet er met de kosten van autorijden gebeuren?",
+  "intro": "Autorijden wordt nu vooral belast via bezit (aanschaf, wegenbelasting) en brandstof. Betalen naar gebruik legt de kosten bij wie veel of in de spits rijdt. Lagere autolasten helpen wie afhankelijk is van de auto, maar kosten belastinggeld. Over investeren in ov of wegen gaat de volgende vraag.",
+  "opts": [
+   "Betalen naar gebruik (rekeningrijden), autobezit minder belasten",
+   "Ongeveer gelijk houden",
+   "Omlaag: minder accijns of wegenbelasting"
+  ],
+  "pro": "Betalen naar gebruik: minder files, eerlijk. Lagere autolasten: koopkracht, platteland.",
+  "con": "Betalen naar gebruik: duur voor wie afhankelijk is van de auto. Lagere lasten: meer uitstoot en files.",
+  "spend": [
+   2
+  ],
+  "sim": "infra"
+ },
+ {
+  "id": "ovweg",
+  "dom": "Infrastructuur en mobiliteit",
+  "q": "Waar moet het geld voor bereikbaarheid vooral heen?",
+  "intro": "Treinen en bussen zitten vol, en op de snelwegen staan files. Nieuwe spoorlijnen en wegen kosten miljarden en duren jaren. De vraag is waar je het geld eerst inzet.",
+  "opts": [
+   "Vooral ov en fiets",
+   "Allebei: ov én wegen",
+   "Vooral wegen"
+  ],
+  "pro": "Ov: minder uitstoot, ruimte-efficiënt in steden. Wegen: de meeste reizen gaan met de auto, vooral buiten de Randstad.",
+  "con": "Ov: duur per reiziger op dunbevolkte trajecten. Wegen: nieuwe wegen trekken vaak extra verkeer aan en vragen stikstofruimte.",
+  "spend": [
+   0,
+   1,
+   2
+  ],
+  "sim": "infra"
+ },
+ {
+  "id": "aow",
+  "dom": "Pensioenen en generaties",
+  "q": "Wat moet er met de AOW-leeftijd gebeuren?",
+  "intro": "De AOW-leeftijd stijgt nu met twee derde van de stijging van de levensverwachting. Een lagere leeftijd kost veel geld en verkleint de beroepsbevolking; een snellere stijging bespaart, maar treft mensen met zware beroepen.",
+  "opts": [
+   "Verlagen of bevriezen",
+   "Koppeling afzwakken",
+   "Huidige koppeling",
+   "Sneller laten stijgen"
+  ],
+  "pro": "Lager: eerder rust, vooral voor zware beroepen. Hoger: houdbare overheidsfinanciën, meer arbeidsaanbod.",
+  "con": "Lager: hoge kosten, lasten bij jongere generaties. Hoger: zwaar voor wie niet langer kan werken.",
+  "geld": "Het CPB rekent bij VVD, JA21, Volt en SGP met een snellere stijging.",
+  "spend": [
+   0,
+   1
+  ],
+  "sim": "socza"
+ },
+ {
+  "id": "wtp",
+  "dom": "Pensioenen en generaties",
+  "q": "Wat doe je met het nieuwe pensioenstelsel?",
+  "intro": "De Wet toekomst pensioenen (Wtp) wordt sinds 2025 ingevoerd; veel fondsen zijn al overgestapt. Terugdraaien geeft zekerheid aan wie het nieuwe stelsel wantrouwt, maar is praktisch en juridisch zeer complex.",
+  "opts": [
+   "Terugdraaien of opt-out mogelijk maken",
+   "Aanpassen maar doorgaan",
+   "Doorvoeren zoals gepland"
+  ],
+  "pro": "Terugdraaien: vertrouwen bij critici. Doorvoeren: zekerheid en duidelijkheid voor fondsen.",
+  "con": "Terugdraaien: enorme uitvoeringskosten en onzekerheid. Doorvoeren: zorgen over koopkracht en onzekerheid blijven."
+ },
+ {
+  "id": "referendum",
+  "dom": "Bestuur en rechtsstaat",
+  "q": "Wil je een bindend correctief referendum?",
+  "intro": "Met een bindend correctief referendum kunnen kiezers een aangenomen wet tegenhouden. Het vereist een grondwetswijziging, met een tweederdemeerderheid in de tweede lezing.",
+  "opts": [
+   "Voor",
+   "Tegen"
+  ],
+  "pro": "Meer directe zeggenschap voor burgers.",
+  "con": "Complexe vragen worden ja/nee; risico op lage opkomst en blokkades."
+ }
+]

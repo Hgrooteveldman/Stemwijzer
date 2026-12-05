@@ -1,0 +1,85 @@
+party	issue	opt	page	quote	conc
+VVD	eigenrisico	d	41, 48	CPB: eigen risico curatieve zorg verhoogd naar 440 euro.	C
+CDA	eigenrisico	d	88, 97	CPB: verhoging eigen risico naar 440 euro.	C
+JA21	eigenrisico	d	141, 148	CPB: verhoging eigen risico naar 440 euro.	C
+Volt	eigenrisico	d	126, 134	CPB: verhoging eigen risico naar 440 euro.	C
+D66	eigenrisico	c	65, 74	CPB: eigen risico naar 385 euro (basispad daalt naar circa 170 euro); maximaal 150 euro per behandeling volgens programma.	C
+SGP	eigenrisico	c	108	CPB: eigen risico naar 385 euro (basispad daalt).	C
+CU	eigenrisico	c	121	CPB: eigen risico naar 385 euro (basispad daalt).	C
+GL-PvdA	eigenrisico	b	22-23 (hoofdlijnen)	CPB: GL-PvdA laat het eigen risico ongewijzigd t.o.v. basispad, dat daalt naar circa 170 euro in 2030.	C
+BBB	eigenrisico	b	22-23 (hoofdlijnen)	CPB: BBB laat het eigen risico ongewijzigd t.o.v. basispad, dat daalt naar circa 170 euro in 2030.	C
+VVD	defensie	b	38, 41	CPB: defensie +6,3 mld in 2030, oplopend naar 19,3 mld in 2035 (NAVO-norm).	C
+D66	defensie	b	65-66	CPB: defensie +6,3 mld in 2030, oplopend naar 19,3 mld in 2035 (NAVO-norm).	C
+CDA	defensie	b	87, 90	CPB: defensie +6,3 mld in 2030, oplopend naar 19,3 mld in 2035 (NAVO-norm).	C
+SGP	defensie	b	101-102	CPB: defensie +6,3 mld in 2030, oplopend naar 19,3 mld in 2035.	C
+CU	defensie	b	110, 114	CPB: intensivering naar de NAVO-norm, +6,3 mld in 2030.	C
+Volt	defensie	b	123, 126	CPB: defensie-intensivering richting NAVO-norm (+6,3 mld in tabel).	C
+BBB	defensie	b	79-80	CPB: structurele intensivering defensie 6,3 mld.	C
+JA21	defensie	b	141	CPB: defensie +4,0 mld in 2030, oplopend naar 19,3 mld in 2035 (NAVO-norm).	C
+GL-PvdA	defensie	b	11 (tabel 1.3.1)	CPB: defensie-uitgaven 2027-2030 gelijk aan andere partijen die de NAVO-norm volgen (9,4 mld).	C
+VVD	os	c	38, 41	CPB: ontwikkelingssamenwerking grotendeels afgeschaft; internationale samenwerking -3,9 mld.	C
+BBB	os	c	79-80	CPB: grootste deel ontwikkelingsbudget afgeschaft; internationale samenwerking -3,9 mld.	C
+JA21	os	c	141	CPB: ontwikkelingssamenwerking grotendeels afgeschaft; -4,4 mld in 2030.	C
+D66	os	a	66	CPB: internationale samenwerking +1,0 mld.	C
+CU	os	a	114	CPB: internationale samenwerking +1,0 mld.	C
+Volt	os	a	123, 127	CPB: internationale samenwerking +3,8 mld netto.	C
+CDA	os	b	91	CPB: internationale samenwerking +0,2 mld.	C
+SGP	os	b	102	CPB: internationale samenwerking +0,4 mld.	C
+VVD	aow	d	41, 43	CPB: AOW-leeftijd één-op-één gekoppeld aan levensverwachting (nu twee-op-drie).	C
+JA21	aow	d	143	CPB: AOW-leeftijd één-op-één gekoppeld aan levensverwachting; netto-AOW 1% lager.	C
+Volt	aow	d	127-128	CPB: AOW-leeftijd één jaar hoger.	C
+SGP	aow	d	101-102	CPB: koppeling AOW-leeftijd van twee-op-drie naar acht-op-tien.	C
+D66	hra	b	67, 74-75	CPB: hypotheekrenteaftrek afgebouwd in twaalf jaar.	C
+CDA	hra	b	87, 91	CPB: hypotheekrenteaftrek afgebouwd in dertig jaar.	C
+CU	hra	b	110, 113	CPB: hypotheekrenteaftrek afgebouwd in vijftien jaar.	C
+Volt	hra	a	135-136	CPB: hypotheekrenteaftrek afgebouwd in vier jaar; eigen woning naar box 3.	C
+D66	vermogen	a	67, 69	CPB: lasten op vermogen +20,8 mld (2027-2030); vermogensbelasting boven 1 mln.	C
+CU	vermogen	a	115, 117	CPB: lasten op vermogen en winst +17,1 mld (2027-2030); 1% boven 1 mln.	C
+Volt	vermogen	a	127-128	CPB: lasten op vermogen +46,5 mld (2027-2030).	C
+GL-PvdA	vermogen	a	12 (tabel 1.3.2)	CPB: lasten vermogen en winst +21,2 mld (2027-2030, incl. basispad 1,5).	C
+CDA	vermogen	b	91	CPB: lasten op vermogen stijgen vooral door afbouw hypotheekrenteaftrek (tabel 1.3.2: +3,9 mld incl. basispad).	C
+SGP	vermogen	b	102	CPB: lasten vermogen en winst +1,3 mld (2027-2030).	C
+VVD	vermogen	c	41, 43	CPB: lasten vermogen en winst -0,2 mld.	C
+BBB	vermogen	c	80	CPB: lasten gezinnen op vermogen en winst -0,4 mld.	C
+JA21	vermogen	d	142, 144	CPB: lagere box 3-tarieven, erf-, schenk- en overdrachtsbelasting afgeschaft; -11,4 mld.	C
+GL-PvdA	bedrijf	a	12 (tabel 1.3.2)	CPB: lasten bedrijven +25,9 mld (2027-2030, incl. basispad 2,2).	C
+D66	bedrijf	a	67, 70	CPB: lastenverzwaring bedrijven 7,7 mld.	C
+CU	bedrijf	a	115, 118	CPB: hogere lasten bedrijven +7,4 mld (2027-2030).	C
+CDA	bedrijf	b	91, 94	CPB: lasten bedrijven +1,1 mld (2027-2030), ondanks afschaffen CO2-heffing industrie.	C
+SGP	bedrijf	b	12 (tabel 1.3.2)	CPB: lasten bedrijven +6,1 mld incl. basispad 2,2 (circa +3,9 mld beleid).	C
+BBB	bedrijf	c	80	CPB: lastenverlichting bedrijven 0,5 mld.	C
+VVD	bedrijf	d	42, 43	CPB: lasten bedrijven -1,3 mld.	C
+JA21	bedrijf	d	142, 145	CPB: uniform vpb-tarief 22%; lasten bedrijven -5,3 mld.	C
+Volt	bedrijf	d	123, 128	CPB: werkgeverspremies afgeschaft; lasten bedrijven -33,5 mld (verschuiving naar vermogen en milieu).	C
+D66	minloon	b	68-69	CPB: wettelijk minimumloon 5% hoger, met doorwerking op uitkeringen.	C
+CU	minloon	b	110, 114	CPB: minimumloon +5%.	C
+Volt	minloon	a	123, 130	CPB: minimumloon +11,6%.	C
+BBB	arbeid	c	82	CPB: geen wijzigingen in de inkomstenbelasting.	C
+GL-PvdA	onderwijs	a	11 (tabel 1.3.1)	CPB: onderwijsuitgaven 2027-2030 +4,1 mld (basispad 1,1).	C
+VVD	onderwijs	d	42, 46	CPB: onderwijs -1,5 mld; lumpsum hoger onderwijs en mbo verlaagd.	C
+D66	onderwijs	a	65, 71	CPB: 5,1 mld extra voor onderwijs.	C
+BBB	onderwijs	c	80	CPB: onderwijsuitgaven -0,3 mld.	C
+CDA	onderwijs	c	91, 95	CPB: onderwijs +0,3 mld; extra onderzoek, ombuigingen vo/mbo.	C
+SGP	onderwijs	c	102, 106	CPB: onderwijs netto +0,4 mld.	C
+CU	onderwijs	c	114	CPB: onderwijs +0,1 mld.	C
+Volt	onderwijs	a	127, 132	CPB: onderwijs +2,8 mld.	C
+JA21	onderwijs	b	141, 146	CPB: onderwijs +1,9 mld; WBSO en innovatiebox afgeschaft.	C
+D66	klimaat	a	20-21 (hoofdlijnen)	CPB/PBL: veel grotere emissiereductie dan basispad; 5,2 mld voor klimaat en milieu.	C
+VVD	klimaat	c	42, 43, 47	CPB: energiebelasting en accijnzen omlaag, CO2-heffing industrie afgeschaft.	C
+SGP	klimaat	c	102, 106	CPB: CO2-heffing industrie afgeschaft; klimaatuitgaven +0,8 mld.	C
+BBB	klimaat	d	79, 84	CPB: CO2-heffing industrie en SDE++ afgeschaft; volgens CPB/PBL nemen emissies toe.	C
+JA21	klimaat	d	141, 146	CPB: CO2-heffing, EIA, MIA, VAMIL afgeschaft, geen wind op zee; volgens CPB/PBL nemen emissies toe.	C
+D66	stikstof	a	72	CPB: maximale veebezetting per hectare, aangescherpte stalnormen, bufferzones 0,5-5 km.	C
+CU	stikstof	a	119	CPB: emissienormen, maximale veebezetting, heffing op kunstmest.	C
+Volt	stikstof	a	133	CPB: heffingen; veestapel krimpt sterk.	C
+SGP	stikstof	b	107	CPB: beperkte ammoniakdaling; extra budget voor stoppende veehouders.	C
+CDA	stikstof	b	96	CPB: afrekenbare emissienormen, budget extensivering, bufferzones 250 m.	C
+VVD	stikstof	b	47	CPB: afrekenbare emissienormen, budget beëindiging veehouderijen.	C
+JA21	stikstof	d	146	CPB: budget stikstofmaatregelen teruggebracht zonder nieuwe maatregelen.	C
+SGP	asiel	b	10, 21-22 (hoofdlijnen)	CPB: SGP neemt asielbeperkende maatregelen.	R
+SGP	arbmig	b	21-22 (hoofdlijnen)	CPB: SGP neemt maatregelen om arbeidsmigratie te beperken.	R
+CDA	arbmig	b	87, 96	CPB: ontmoedigen van arbeidsmigratie.	R
+D66	mobiliteit	a	72	CPB: kilometerheffing vervangt mrb.	C
+VVD	socza	c	41, 45	CPB: WW verkort; uitkeringen geïndexeerd aan inflatie; sociale zekerheid -4,3 mld.	C
+VVD	minloon	d	41, 45	CPB: uitkeringen en bijstand geïndexeerd aan inflatie in plaats van lonen.	C
+Volt	europa	a	123, 127	CPB: EU-bijdrage +13,6 mld structureel (o.a. Europese defensie).	C
