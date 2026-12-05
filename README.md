@@ -2,8 +2,8 @@
 
 Een stemwijzer die politieke keuzes inzichtelijk maakt in plaats van alleen voorkeuren te registreren: bij elk antwoord zie je wat het betekent en wat het kost, met bronnen (verkiezingsprogramma's en CPB-doorrekeningen).
 
-- **Website:** https://hgrooteveldman.github.io/stemwijzer/ (stemwijzer met gevolgen)
-- **Klassieke versie:** https://hgrooteveldman.github.io/stemwijzer/klassiek.html
+- **Website:** https://hgrooteveldman.github.io/Stemwijzer/ (stemwijzer met gevolgen)
+- **Klassieke versie:** https://hgrooteveldman.github.io/Stemwijzer/klassiek.html
 - **Losse bestanden (werken offline):** `docs/download/`
 
 Antwoorden worden alleen in de browser van de gebruiker bewaard (localStorage). Er gaat niets naar een server.
